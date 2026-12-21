@@ -2,6 +2,8 @@
 
 Un petit jeu de plateforme rétro, pour rire : Simon achète un sac de peanuts, elles sont rances, et il part se plaindre au service à la clientèle des **Pinottes Royales inc.**, jusqu'au bureau du PDG.
 
+**Niveau 2 :** à la fin du niveau 1, un certain Crispo vient rire de Simon. Simon le poursuit dans l'usine, l'entrepôt (convoyeurs, caristes, drones), le centre d'appels « 100 % automatisé » (robots, sondages) et l'étage de la direction, jusqu'au président du conseil... qui cache quelqu'un sous son masque.
+
 **Jouer :** https://frankybboy.github.io/simonbougon/
 
 ## Contrôles (clavier)
@@ -14,15 +16,16 @@ Un petit jeu de plateforme rétro, pour rire : Simon achète un sac de peanuts, 
 | M | Couper ou remettre le son |
 | P ou Échap | Pause |
 | Entrée | Commencer, passer les scènes |
+| 2 | À l'écran titre, aller directement au niveau 2 (une fois le niveau 1 terminé) |
 
-3 vies, 3 points de patience par vie, un point de sauvegarde (« Prenez un numéro ») avant le patron. Le café redonne de la patience.
+3 vies par niveau, 3 points de patience par vie, un point de sauvegarde (« Prenez un numéro ») avant chaque patron. Le café redonne de la patience.
 
 ## Technique
 
 - HTML5 canvas en 320 × 180, agrandi au pixel près. Aucune dépendance, aucune étape de build : `index.html` + `game.js`.
-- Tous les sprites (Simon, employés, répondeur, PDG), la police pixel, la musique chiptune et les bruitages sont générés par le code (Web Audio).
+- Tous les sprites (Simon, employés, répondeur, PDG, Crispo, robots, drones), la police pixel, la musique chiptune et les bruitages sont générés par le code (Web Audio).
 - Déployé tel quel avec GitHub Pages (branche `main`, dossier racine).
 
 Pour jouer en local : ouvrir `index.html`, ou lancer `npx serve .` dans le dossier.
 
-La compagnie, son PDG et ses peanuts sont inventés.
+La compagnie, ses dirigeants et ses peanuts sont inventés.
