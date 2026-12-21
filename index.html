@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon le bougon</title>
+<meta name="description" content="Simon contre le service à la clientèle : un petit jeu de plateforme rétro, pour rire.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0c14; color: #bbb; font-family: monospace; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; background: #000; outline: none; box-shadow: 0 0 0 4px #22222e; }
+  p { margin: 12px; font-size: 13px; text-align: center; opacity: .75; }
+</style>
+</head>
+<body>
+<canvas id="jeu" width="320" height="180" tabindex="0"></canvas>
+<p>← → bouger · Espace sauter · X lancer des peanuts · M son · P pause · Entrée passer les scènes</p>
+<script src="game.js"></script>
+</body>
+</html>
