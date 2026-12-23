@@ -4,6 +4,8 @@ Un petit jeu de plateforme rétro, pour rire : Simon achète un sac de peanuts, 
 
 **Niveau 2 :** à la fin du niveau 1, un certain Crispo vient rire de Simon. Simon le poursuit dans l'usine, l'entrepôt (convoyeurs, caristes, drones), le centre d'appels « 100 % automatisé » (robots, sondages) et l'étage de la direction, jusqu'au président du conseil... qui cache quelqu'un sous son masque.
 
+**Niveau 3 :** Simon arrive au siège social pour son premier jour comme PDG... sauf que le PDG, c'est encore Crispo. Simon est analyste fonctionnel dans l'équipe TI : XML mal formé, Copilot inconnu, comité d'approbation qui prend son temps (« Envoie, dépêchez-vous! »). Crispo lui retire sa garde, Simon entre en furie, puis affronte Milhouse, le collègue le plus déterminé de l'équipe, qui se bat... en dansant. Et après? La retraite.
+
 **Jouer :** https://frankybboy.github.io/simonbougon/
 
 ## Contrôles (clavier)
@@ -17,13 +19,16 @@ Un petit jeu de plateforme rétro, pour rire : Simon achète un sac de peanuts, 
 | P ou Échap | Pause |
 | Entrée | Commencer, passer les scènes |
 | 2 | À l'écran titre, aller directement au niveau 2 (une fois le niveau 1 terminé) |
+| 3 | À l'écran titre, aller directement au niveau 3 (une fois le niveau 2 terminé) |
+
+Pour tester sans tout rejouer : ajouter `?niveau=3` à l'adresse (https://frankybboy.github.io/simonbougon/?niveau=3) débloque les touches 2 et 3 à l'écran titre.
 
 3 vies par niveau, 3 points de patience par vie, un point de sauvegarde (« Prenez un numéro ») avant chaque patron. Le café redonne de la patience.
 
 ## Technique
 
 - HTML5 canvas en 320 × 180, agrandi au pixel près. Aucune dépendance, aucune étape de build : `index.html` + `game.js`.
-- Tous les sprites (Simon, employés, répondeur, PDG, Crispo, robots, drones), la police pixel, la musique chiptune et les bruitages sont générés par le code (Web Audio).
+- Tous les sprites (Simon, employés, répondeur, PDG, Crispo, robots, drones, Milhouse), la police pixel, la musique chiptune et les bruitages sont générés par le code (Web Audio).
 - Déployé tel quel avec GitHub Pages (branche `main`, dossier racine).
 
 Pour jouer en local : ouvrir `index.html`, ou lancer `npx serve .` dans le dossier.

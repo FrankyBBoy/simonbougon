@@ -140,6 +140,21 @@
         { wave: 'p50', vol: 0.08, s: 'E4:2 R:1 G4:1 R:2 A4:2 R:2 G4:1 F#4:1 E4:4 | E4:2 R:1 G4:1 R:2 A4:2 R:2 C5:1 B4:1 A4:4' },
         { wave: 'triangle', vol: 0.22, s: 'E2:2 R:2 E2:2 R:2 E2:2 R:2 B1:2 R:2 | E2:2 R:2 E2:2 R:2 A1:2 R:2 B1:2 R:2' },
       ] },
+      niveau3: { bpm: 132, loop: true, tracks: [
+        { wave: 'p25', vol: 0.1, s: 'G4:2 C5:2 E5:2 G5:2 E5:2 C5:2 D5:4 | F4:2 A4:2 D5:2 F5:2 E5:2 D5:2 C5:4 | E4:2 G4:2 C5:2 E5:2 D5:2 C5:2 B4:2 A4:2 | G4:2 B4:2 D5:2 G5:2 F5:4 R:4 | C5:2 E5:2 G5:2 C6:2 B5:2 G5:2 A5:4 | F5:2 E5:2 D5:2 C5:2 D5:2 E5:2 F5:4 | E5:2 D5:2 C5:2 A4:2 B4:2 C5:2 D5:4 | G4:2 B4:2 D5:2 B4:2 C5:6 R:2' },
+        { wave: 'triangle', vol: 0.25, s: 'C3:4 G2:4 C3:4 G2:4 | D3:4 A2:4 D3:4 A2:4 | C3:4 E3:4 A2:4 E3:4 | G2:4 D3:4 G2:8 | C3:4 G2:4 A2:4 E3:4 | F2:4 C3:4 F2:4 C3:4 | C3:4 A2:4 G2:4 D3:4 | G2:4 G2:4 C3:8' },
+        { wave: 'noise', vol: 0.05, s: rep('x:1 R:1 R:2', 32) },
+      ] },
+      // Milhouse danse : basse disco en octaves, charleston sur le contretemps
+      milhouse: { bpm: 124, loop: true, tracks: [
+        { wave: 'p25', vol: 0.1, s: 'E5:2 R:2 E5:2 D5:2 E5:4 G5:2 E5:2 | D5:2 R:2 D5:2 C5:2 D5:4 E5:2 D5:2 | C5:2 R:2 C5:2 B4:2 C5:4 D5:2 E5:2 | A4:4 B4:4 C5:4 D5:4' },
+        { wave: 'triangle', vol: 0.27, s: rep('A2:2 A3:2', 4) + ' ' + rep('G2:2 G3:2', 4) + ' ' + rep('F2:2 F3:2', 4) + ' ' + rep('E2:2 E3:2', 4) },
+        { wave: 'noise', vol: 0.06, s: rep('R:2 x:2', 16) },
+      ] },
+      retraite: { bpm: 84, loop: true, tracks: [
+        { wave: 'p50', vol: 0.08, s: 'E5:4 D5:2 C5:2 D5:4 E5:4 | G5:4 E5:4 D5:8 | C5:4 D5:2 E5:2 G5:4 A5:4 | G5:8 E5:4 R:4' },
+        { wave: 'triangle', vol: 0.22, s: 'C3:8 G2:8 | A2:8 E2:8 | F2:8 C3:8 | G2:8 C3:8' },
+      ] },
       rance: { bpm: 90, loop: false, tracks: [
         { wave: 'p50', vol: 0.11, s: 'G4:4 F#4:4 F4:4 E4:12' },
         { wave: 'triangle', vol: 0.22, s: 'G3:4 F#3:4 F3:4 E3:12' },
@@ -203,6 +218,13 @@
       rire: (t) => { for (let i = 0; i < 5; i++) tone(t + i * 0.12, 0.08, 620 - i * 45, 470 - i * 45, 'p50', 0.12); },
       masque: (t) => { noise(t, 0.35, 0.25, 1500); tone(t, 0.3, 200, 900, 'p25', 0.12); },
       cles: (t) => { for (let i = 0; i < 6; i++) tone(t + i * 0.05, 0.04, i % 2 ? 1800 : 2300, 0, 'square', 0.06); },
+      furie: (t) => { tone(t, 0.5, 90, 260, 'square', 0.16); noise(t, 0.45, 0.2, 400); },
+      approuve: (t) => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(t + i * 0.06, 0.08, f, 0, 'p25', 0.12)),
+      tampon: (t) => { noise(t, 0.06, 0.25, 600); tone(t, 0.06, 200, 120, 'square', 0.12); },
+      note: (t) => { tone(t, 0.07, 1047, 0, 'p50', 0.08); tone(t + 0.08, 0.07, 1319, 0, 'p50', 0.08); },
+      danse: (t) => { tone(t, 0.05, 700, 0, 'p25', 0.08); tone(t + 0.07, 0.05, 940, 0, 'p25', 0.08); },
+      sonnerie: (t) => { for (let i = 0; i < 8; i++) tone(t + i * 0.07, 0.06, i % 2 ? 1400 : 1700, 0, 'square', 0.06); },
+      plouf: (t) => { noise(t, 0.45, 0.3, 300); tone(t, 0.3, 300, 80, 'triangle', 0.25); },
     };
     function sfx(name) {
       if (!ac || muted) return;
@@ -222,11 +244,20 @@
   const KEYMAP = {
     ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'jump', ArrowDown: 'down', Space: 'jump',
     KeyX: 'throw', Enter: 'start', NumpadEnter: 'start', KeyM: 'mute', KeyP: 'pause', Escape: 'pause',
-    Digit2: 'lvl2', Numpad2: 'lvl2',
+    Digit2: 'lvl2', Numpad2: 'lvl2', Digit3: 'lvl3', Numpad3: 'lvl3',
   };
-  function niveau2Debloque() {
-    try { return window.localStorage.getItem('simonbougon-niveau2') === '1'; } catch (e) { return false; }
+  function debloque(n) {
+    try { return window.localStorage.getItem('simonbougon-niveau' + n) === '1'; } catch (e) { return false; }
   }
+  function debloquer(n) {
+    try { window.localStorage.setItem('simonbougon-niveau' + n, '1'); } catch (e) { /* rien */ }
+  }
+  const niveau2Debloque = () => debloque(2);
+  // Raccourci pour tester : ?niveau=3 dans l'adresse débloque les niveaux 2 et 3 à l'écran titre.
+  try {
+    const m = /[?&#]niveau=?([23])/.exec(window.location.search + window.location.hash);
+    if (m) for (let n = 2; n <= +m[1]; n++) debloquer(n);
+  } catch (e) { /* rien */ }
   const down = {}, keys = {}, pressed = {};
   function setKey(code, isDown) {
     const a = KEYMAP[code];
@@ -272,7 +303,7 @@
     '>': '.#.../..#../...#./....#/...#./..#../.#...', '<': '...#./..#../.#.../#..../.#.../..#../...#.',
     '♥': '...../.#.#./#####/#####/.###./..#../.....', '→': '...../..#../...#./#####/...#./..#../.....',
     '←': '...../..#../.#.../#####/.#.../..#../.....', '«': '...../..#.#/.#.#./#.#../.#.#./..#.#/.....',
-    '»': '...../#.#../.#.#./..#.#/.#.#./#.#../.....', ' ': '...../...../...../...../...../...../.....',
+    '»': '...../#.#../.#.#./..#.#/.#.#./#.#../.....', '♪': '..##./..#.#/..#../..#../.##../###../.#...', ' ': '...../...../...../...../...../...../.....',
   };
   const FONT = {};
   for (const k in FONT_SRC) FONT[k] = FONT_SRC[k].split('/');
@@ -436,6 +467,11 @@
     cariste: { h: '#f4c430', S: '#c98f6b', s: '#a8714f', R: '#ff7f1a', W: '#f4f4a0', K: '#2c3a55' },
     sondeuse: { h: '#b03a7a', S: '#f2c9a5', s: '#d6a47f', R: '#2e8b57', K: '#2a2a3a' },
     cadre: { h: '#5a5a5a', S: '#e8b48f', s: '#c98f6b', R: '#4a4f5a', W: '#c0392b', K: '#2a2d34' },
+    // niveau 3 : l'équipe TI (coton ouaté), les RH et le gestionnaire de processus
+    ti: { h: '#3b2a1a', S: '#e8b48f', s: '#c98f6b', R: '#6b7b8c', W: '#d8dee6', K: '#2c3e50' },
+    ti2: { h: '#d4ad3a', S: '#a8714f', s: '#8a573a', R: '#27ae60', W: '#a5e3bd', K: '#34495e' },
+    rh: { h: '#a0522d', S: '#f2c9a5', s: '#d6a47f', R: '#e07aa0', W: '#ffffff', K: '#3a2a44' },
+    gp: { h: '#222222', S: '#e3a98a', s: '#c4876a', R: '#2e86c1', W: '#f4d03f', K: '#2a2d34' },
   };
   const AGENTS = {};
   for (const k in AGENT_PALS) {
@@ -612,6 +648,71 @@
     B: sprite(['.rrr........rrr.', ...DRONE_CORPS], PAL_DRONE, OUT),
   };
 
+  // Courriel « répondre à tous » qui vole et largue des enveloppes
+  const COURRIEL_CORPS = [
+    '.WWWWWWWWWWWW.',
+    '.WkWWWWWWWWkW.',
+    '.WWkWWWWWWkWW.',
+    '.WWWkWWWWkWWW.',
+    '.WWWWkkkkWWWW.',
+    '.WWWWWWWWWWWW.',
+    '..RRR.........',
+  ];
+  const PAL_COURRIEL = { W: '#f4f4f4', k: '#9aa3ad', R: '#e74c3c', a: '#9fe3ff' };
+  const COURRIEL = {
+    A: sprite(['aa..........aa', ...COURRIEL_CORPS], PAL_COURRIEL, OUT),
+    B: sprite(['..aa......aa..', ...COURRIEL_CORPS], PAL_COURRIEL, OUT),
+  };
+
+  // Milhouse : le collègue le plus déterminé de l'équipe TI. Cheveux bruns frisés, moustache,
+  // chemise menthe à manches courtes, cravate rouge, cordon de badge, espadrilles blanches pour danser.
+  const MIL_TETE = [
+    '.....HHHHHHH......',
+    '...HHHHHHHHHHH....',
+    '..HHHHHhHHHhHHH...',
+    '..HHhHHHHHHHHHHH..',
+    '..HHSSSSSSSSSSHH..',
+    '..HSkkSSSSSSkkSH..',
+    '..SSSSSSSSSSSSSS..',
+    '..SSWkSSSSSSWkSS..',
+    '.sSSSSSSssSSSSSSs.',
+    '..SSSSSSssSSSSSS..',
+    '..SSSMMMMMMMMSSS..',
+    '..SSSSkWWWWkSSSS..',
+    '...SSSSkkkkSSSS...',
+    '.....SSSSSSSS.....',
+  ];
+  const MIL_CORPS = [
+    '..GGGGGGrrGGGGGG..',
+    '.GGGGGGGrrGGGGGGG.',
+    'GGGGGGGGrrGGGGGGGG',
+    'GGGGLGGGrrGGGLGGGG',
+    'SSGGGLGGrrGGLGGGSS',
+    'SSGGGGLGrrGLGGGGSS',
+    'SS.GGGGLrrLGGGG.SS',
+    '...GGGGGwwGGGGG...',
+    '...GGGGGwwGGGGG...',
+    '...GGGGGGGGGGGG...',
+    '...KKKKKKKKKKKK...',
+    '...PPPPPPPPPPPP...',
+  ];
+  const MIL_JAMBES = {
+    A: ['...PPPPP..PPPPP...', '...PPPP....PPPP...', '...PPPP....PPPP...', '...PPPP....PPPP...', '..OOOOO....OOOOO..'],
+    B: ['...PPPPPPPPPPPPP..', '...PPPP....PPPPPP.', '...PPPP......PPOO.', '...PPPP...........', '..OOOOO...........'],
+  };
+  const PAL_MIL = {
+    H: '#4a2c17', h: '#6b4226', S: '#f0c19e', s: '#d9a07c', k: '#1d1410', W: '#ffffff', M: '#4a2c17',
+    G: '#9ee0b8', r: '#c0392b', L: '#2f6fb3', w: '#e8f4ff', K: '#2b2b2b', P: '#5d6670', O: '#f4f4f4',
+  };
+  const PAL_MIL_FACHE = Object.assign({}, PAL_MIL, { S: '#f19484', s: '#e8766a' });
+  const MILHOUSE = {
+    A: sprite([...MIL_TETE, ...MIL_CORPS, ...MIL_JAMBES.A], PAL_MIL, OUT),
+    B: sprite([...MIL_TETE, ...MIL_CORPS, ...MIL_JAMBES.B], PAL_MIL, OUT),
+    fA: sprite([...MIL_TETE, ...MIL_CORPS, ...MIL_JAMBES.A], PAL_MIL_FACHE, OUT),
+    fB: sprite([...MIL_TETE, ...MIL_CORPS, ...MIL_JAMBES.B], PAL_MIL_FACHE, OUT),
+    flash: sprite([...MIL_TETE, ...MIL_CORPS, ...MIL_JAMBES.A], flashPal(PAL_MIL), '#ffffff'),
+  };
+
   // Simon content (pour la toute fin) : on inverse la bouche
   const SIMON_TETE_CONTENT = SIMON_TETE.slice();
   SIMON_TETE_CONTENT[12] = '...DkDDDDDDkD...';
@@ -632,6 +733,10 @@
     cles: sprite(['.YY.....', 'Y..YYYYY', '.YY..Y.Y'], { Y: '#f2c94c' }, '#5c3a10'),
     sondage: sprite(['WWWWWWW', 'WkWgggW', 'WWWWWWW', 'WkWgggW', 'WWWWWWW'], { W: '#ffffff', k: '#2e8b57', g: '#999999' }, '#2a2a3a'),
     cheque: sprite(['WWWWWWWWWWWW', 'WGGGWWWWWWWW', 'WWWWWWWWGGGW', 'WGGGGGGGWWWW', 'WWWWWWWWWWWW'], { W: '#e9f5e1', G: '#3c8d40' }, '#1d3d1e'),
+    billet: sprite(['YYYYYYY', 'YkkkkYY', 'YYYYYYY', 'YkkYkkY', 'YYYYYYY', 'YRRRRRY'], { Y: '#fff3a8', k: '#7a6a2a', R: '#e74c3c' }, '#3a3010'),
+    enveloppe: sprite(['WWWWWWW', 'WkWWWkW', 'WWkWkWW', 'WWWkWWW', 'WWWWWWW'], { W: '#f4f4f4', k: '#9aa3ad' }, '#2a2a3a'),
+    badge: sprite(['..LL..', 'WWWWWW', 'WSSWkW', 'WSSWWW', 'WWWkkW', 'WWWWWW'], { L: '#2f6fb3', W: '#ffffff', S: '#f2c4a0', k: '#555555' }, '#222222'),
+    telephone: sprite(['kkkkk', 'kGGGk', 'kGGGk', 'kkkkk', 'kWkWk', 'kkkkk', 'kWkWk', 'kkkkk'], { k: '#222222', G: '#9fe3ff', W: '#888888' }, '#000000'),
   };
 
   // ------------------------------------------------------------------ niveaux
@@ -665,6 +770,19 @@
       rect(g, 0, 0, 16, 5, '#3d434c'); rect(g, 0, 0, 16, 1, '#9aa3ad');
       for (let i = 0; i < 16; i += 4) { rect(g, i, 1, 2, 2, '#f4c430'); rect(g, i + 2, 1, 2, 2, '#1d1d1d'); }
       rect(g, 0, 3, 16, 1, '#5b626c');
+    }),
+    // pile de cartables de documentation (jamais lue)
+    doc: makeTile((g) => {
+      rect(g, 0, 0, 16, 16, '#2a2a30');
+      const cols = ['#c0392b', '#2e86c1', '#27ae60', '#f39c12', '#8e44ad'];
+      for (let i = 0; i < 5; i++) { rect(g, 1 + i * 3, 1, 3, 15, cols[i]); rect(g, 1 + i * 3, 4, 3, 2, '#f4f4f4'); rect(g, 1 + i * 3, 12, 1, 3, '#00000055'); }
+      rect(g, 0, 0, 16, 1, '#55555f');
+    }),
+    // porte du comité d'approbation des changements
+    porte: makeTile((g) => {
+      rect(g, 0, 0, 16, 16, '#5d656c'); rect(g, 2, 0, 12, 16, '#8e979f');
+      for (let i = 0; i < 16; i += 4) { rect(g, 2, i, 12, 2, '#c0392b'); rect(g, 2, i + 2, 12, 2, '#f4f4f4'); }
+      rect(g, 0, 0, 2, 16, '#3d4148'); rect(g, 14, 0, 2, 16, '#3d4148');
     }),
   };
 
@@ -820,6 +938,97 @@
         { t: 'affiche', x: T(189) + 8, y: 22, w: 100, txt: 'GONTRAN LACHANCE PRÉSIDENT DU CONSEIL', bg: '#141418', fg: '#e3b23c' },
       ],
     },
+
+    // Niveau 3 : le siège social. Hall d'accueil, open space de l'équipe TI (lent), porte du comité
+    // d'approbation, salle des serveurs, corridor de la direction et salle de réunion 4B.
+    3: {
+      num: 3, cols: 196, arena: 176, outside: 20, cp: 151, cpNum: 44, music: 'niveau3', slow: [62, 108],
+      gate: 102, garde: 155,
+      titre: 'NIVEAU 3', nomBoss: 'MILHOUSE',
+      cpLigne: 'NUMÉRO 44. MÊME POUR ALLER AU BUREAU?',
+      ciel: { bandes: ['#ff9f6b', '#ffc48f', '#ffe3bf'], bat: ['#8a7f9c', '#7a6f8c', '#998eab', '#847996'], fen: '#fff2c4', toit: '#ffffff', etoiles: false, neige: '#ffffff' },
+      pals: ['ti', 'ti2'],
+      build() {
+        sol(0, 33); sol(36, 72); sol(75, 118); sol(121, 146); sol(149, COLS - 1);
+        plate(26, 6, 3);
+        bloc(31, 7, 1, 2, 'D');
+        plate(40, 6, 4);
+        bloc(46, 8, 1, 1, 'D'); bloc(47, 7, 1, 2, 'D'); bloc(48, 6, 1, 3, 'D');
+        plate(52, 4, 3); plate(57, 6, 3);
+        plate(64, 6, 3);
+        bloc(70, 7, 2, 2, 'X');
+        plate(78, 6, 3); plate(83, 4, 3);
+        bloc(88, 8, 1, 1, 'D'); bloc(89, 7, 1, 2, 'D');
+        plate(93, 6, 4);
+        fill(102, 102, 0, 8, 'A');                     // la porte du comité (toute la hauteur)
+        plate(110, 6, 3);
+        bloc(114, 7, 2, 2, 'X');
+        plate(124, 6, 3); plate(129, 4, 3);
+        bloc(135, 8, 2, 1, 'D');
+        plate(139, 6, 3);
+        plate(160, 6, 3); plate(166, 6, 3);
+        plate(180, 6, 3); plate(190, 6, 3);
+      },
+      ennemis: [
+        ['agent', 27, 9, 'rh'], ['agent', 41, 6, 'rh'], ['gp', 50], ['agent', 58, 9, 'rh'],
+        ['agent', 66, 9, 'ti'], ['chaise', 77], ['agent', 81, 9, 'ti2'], ['gp', 89, 7], ['courriel', 94, 4], ['agent', 98, 9, 'ti'],
+        ['chaise', 112], ['courriel', 118, 4], ['agent', 126, 9, 'ti'], ['gp', 135.5, 8], ['courriel', 141, 4], ['agent', 144, 9, 'ti2'],
+        ['agent', 163, 9, 'ti'], ['chaise', 170],
+      ],
+      plaintes: [
+        [24, 7], [26, 5], [27, 5], [28, 5], [34.5, 6], [35.5, 6], [40, 5], [41, 5], [42, 5], [43, 5],
+        [47, 6], [48, 5], [52, 3], [53, 3], [54, 3], [57, 5], [58, 5], [59, 5],
+        [64, 5], [65, 5], [66, 5], [70, 6], [71, 6], [73.5, 6], [78, 5], [79, 5], [80, 5], [83, 3], [84, 3], [85, 3],
+        [89, 6], [93, 5], [94, 5], [95, 5], [96, 5],
+        [110, 5], [111, 5], [112, 5], [114, 6], [115, 6], [119.5, 6], [124, 5], [125, 5], [126, 5], [129, 3], [130, 3], [131, 3],
+        [135, 7], [136, 7], [139, 5], [140, 5], [141, 5], [147.5, 6],
+        [160, 5], [161, 5], [162, 5], [166, 5], [167, 5], [168, 5], [172, 8], [173, 8],
+      ],
+      cafes: [[33, 8], [68, 8], [100, 8], [122, 8], [150, 8], [185, 5]],
+      sections: [
+        { x0: 20, x1: 62, mur: '#efe6d2', lambris: '#3c8d40', tapis: '#6a6f7a', tapis2: '#585d68' },
+        { x0: 62, x1: 108, mur: '#d9dee4', lambris: '#8a99a8', tapis: '#4f5d6b', tapis2: '#43505c' },
+        { x0: 108, x1: 148, mur: '#1d2433', lambris: '#18e0c8', neon: true, tapis: '#2b3245', tapis2: '#232a3b' },
+        { x0: 148, x1: 176, mur: '#e4dccb', lambris: '#7a4e30', tapis: '#7b2d2d', tapis2: '#652424' },
+        { x0: 176, x1: 196, mur: '#cfd8dc', lambris: '#455a64', tapis: '#37474f', tapis2: '#263238' },
+      ],
+      decor: [
+        { t: 'lampadaire', x: T(1) + 4 },
+        { t: 'tour', x: T(5) },
+        { t: 'lampadaire', x: T(15) + 8 },
+        { t: 'affiche', x: T(21), y: 20, w: 100, txt: 'BIENVENUE AU SIÈGE SOCIAL! (ASCENSEUR EN PANNE)', bg: '#3c8d40', fg: '#fff' },
+        { t: 'accueil', x: T(22) + 8 },
+        { t: 'affiche', x: T(33) + 4, y: 34, w: 80, txt: 'BALISE FERMANTE MANQUANTE', bg: '#ffd23f', fg: '#222' },
+        { t: 'cones', x: T(33) + 4 }, { t: 'cones', x: T(36) + 4 },
+        { t: 'affiche', x: T(39) + 8, y: 20, w: 96, txt: 'FORMATION OBLIGATOIRE : 47 MODULES', bg: '#ffffff', fg: '#3c8d40' },
+        { t: 'plante', x: T(45) },
+        { t: 'horloge', x: T(50) + 4, y: 24 },
+        { t: 'affiche', x: T(55), y: 22, w: 72, txt: 'ÉQUIPE TI →', bg: '#1f3a6b', fg: '#fff' },
+        { t: 'fontaine', x: T(60) },
+        { t: 'cloison', x: T(63) },
+        { t: 'tableau', x: T(67), y: 24 },
+        { t: 'cloison', x: T(72) + 8 },
+        { t: 'imprimante', x: T(76) + 4 },
+        { t: 'affiche', x: T(75), y: 20, w: 120, txt: 'COPILOT : ACCÈS REFUSÉ (DEMANDE EN COURS DEPUIS 2023)', bg: '#ffffff', fg: '#8a1c1c' },
+        { t: 'affiche', x: T(86) + 8, y: 20, w: 92, txt: 'TEMPS DE RÉPONSE MOYEN : 3 SPRINTS', bg: '#ffffff', fg: '#1f3a6b' },
+        { t: 'cloison', x: T(90) },
+        { t: 'affiche', x: T(95) + 8, y: 18, w: 104, txt: "COMITÉ D'APPROBATION DES CHANGEMENTS", bg: '#7d1820', fg: '#fff' },
+        { t: 'serveurs', x: T(108) + 6 },
+        { t: 'ecran', x: T(117), y: 40, txt: 'ERREUR' },
+        { t: 'affiche', x: T(121), y: 20, w: 96, txt: 'LIGNE 1 : FIN DE FICHIER INATTENDUE', bg: '#18e0c8', fg: '#1d2433' },
+        { t: 'ecran', x: T(127) + 8, y: 30, txt: 'XML?!' },
+        { t: 'serveurs', x: T(132) },
+        { t: 'affiche', x: T(137) + 8, y: 20, w: 96, txt: 'SURVEILLANCE DES SYSTÈMES : 24/7', bg: '#ff4d8d', fg: '#fff' },
+        { t: 'ecran', x: T(143), y: 40, txt: 'OK?' },
+        { t: 'affiche', x: T(152) + 8, y: 20, w: 80, txt: 'BUREAU DU PDG : CRISPO', bg: '#5c3a22', fg: '#f2c94c' },
+        { t: 'plante', x: T(158) },
+        { t: 'affiche', x: T(163), y: 22, w: 100, txt: 'SALLE 4B : RÉUNION SUR LE XML (14E PARTIE)', bg: '#ffffff', fg: '#455a64' },
+        { t: 'affiche', x: T(170) + 8, y: 30, w: 80, txt: 'SALLE 4B →', bg: '#455a64', fg: '#fff' },
+        { t: 'tableau', x: T(177) + 8, y: 34 },
+        { t: 'disco', x: T(185), y: 32 },
+        { t: 'affiche', x: T(189) + 8, y: 30, w: 100, txt: 'ORDRE DU JOUR : 1. LE XML 2. LE XML 3. DANSE', bg: '#ffffff', fg: '#455a64' },
+      ],
+    },
   };
 
   // tuiles du sol de chaque section (tapis, ou plancher de métal)
@@ -861,6 +1070,17 @@
   const LIGNES_PRES_AIE = ['AÏE! MON BEAU MASQUE... EUH, MON BEAU VISAGE!', 'MOTION REJETÉE!', "C'EST NOTÉ AU PROCÈS-VERBAL!", 'OUCH!'];
   const LIGNES_CRISPO_LANCE = ['MANGE DES PINOTTES!', 'GOÛTE-MOI ÇA, LOSER!', 'Y EN A EN MASSE!'];
   const LIGNES_CRISPO_AIE = ['AYOYE! PAS LA BARBE!', 'HEILLE! MON HABIT DU DIMANCHE!', 'T\'ES CHANCEUX, LOSER!', 'OUCH! OK, C\'EST PAS DRÔLE!', 'OUILLE!'];
+  // niveau 3
+  const LIGNES_TI = ['LE XML MARCHE PAS. ON REDÉMARRE LE SERVEUR?', "C'EST QUOI, ÇA, COPILOT?", "L'IA? C'EST JUSTE UNE MODE.", "J'AI IMPRIMÉ LE XML POUR MIEUX LE LIRE.", 'ÇA MARCHAIT SUR MON POSTE.', "J'AI PAS LES ACCÈS.", 'UNE BALISE FERMANTE? ÇA SERT À QUOI?', 'ON VA FAIRE UNE RÉUNION LÀ-DESSUS.'];
+  const LIGNES_RH = ['TON ORDI ARRIVE DANS 6 SEMAINES.', 'AS-TU FAIT TA FORMATION OBLIGATOIRE?', "SIGNE LE CODE D'ÉTHIQUE!", 'TON ACCÈS VA ÊTRE PRÊT LUNDI... PROCHAIN.', 'BIENVENUE DANS LA FAMILLE!'];
+  const LIGNES_GP = ['AS-TU OUVERT UN BILLET?', "C'EST PAS DANS LE PROCESSUS.", 'ON EN REPARLE AU PROCHAIN SPRINT.', 'REMPLIS LE GABARIT V12.', 'ÇA PREND 3 APPROBATIONS.'];
+  const LIGNES_CHAISE = ["ATTENTION, J'AI PAS DE FREINS!", 'WIIIIII!', 'JE M\'EN VAS AU CAFÉ!', 'TASSE-TOÉ, LE NOUVEAU!'];
+  const LIGNES_COURRIEL = ['RÉPONDRE À TOUS!', 'RE: RE: TR: LE XML', '4 812 MESSAGES NON LUS!', 'PING!'];
+  const LIGNES_KO3 = ['BILLET FERMÉ!', 'JE ME DÉCONNECTE!', 'REDÉMARRAGE...', 'ERREUR 500!', 'JE PRENDS MON DÎNER!', 'HORS LIGNE!'];
+  const LIGNES_ATTENTE3 = ['ENVOIE, DÉPÊCHEZ-VOUS!', 'ÇA PREND-TU 3 RÉUNIONS POUR ÇA?', 'COPILOT LE FERAIT EN 2 SECONDES!', "J'AI PAS TOUTE LA JOURNÉE!"];
+  const LIGNES_CRI = ['ENVOIE, DÉPÊCHEZ-VOUS!', 'PLUS VITE QUE ÇA!', 'ENVOIE! ENVOIE!', 'ON AVANCE-TU, LÀ?'];
+  const LIGNES_MIL_LANCE = ['REGARDE MES MOVES!', 'LE XML EST VALIDE!', 'COPILOT? CONNAIS PAS!', "J'AI RAISON PIS JE DANSE!"];
+  const LIGNES_MIL_AIE = ["C'EST UNE FONCTIONNALITÉ, PAS UN BOGUE!", "OUCH! MAIS J'AI RAISON!", 'ON VA EN PARLER AU COMITÉ!', 'TU COMPRENDS PAS LE XML!', 'AYOYE, MES MOVES!'];
 
   // ------------------------------------------------------------------ état
   const G = {
@@ -870,6 +1090,7 @@
     boss: null, arenaLocked: false, checkpointX: 52, cp: null,
     lives: 3, stats: null, sacRance: null, cheque: null, showCheque: false, enemyTalkCd: 0,
     level: 1, totals: null, npc: null, revealed: false, flyMask: null, cles: null, showCert: false, newSign: false,
+    gate: null, gardeDone: false, furie: false, showBadge: false, showMemo: false, badgeFly: null, phone: null, yellCd: 0,
     debug: { invincible: false },
   };
   function setState(s) { G.state = s; G.t = 0; G.flags = {}; }
@@ -882,16 +1103,21 @@
   function makeEnemy([type, tx, row, pal]) {
     const e = { type, x: tx * TS + 2, y: 0, w: 12, h: 22, vx: 0, vy: 0, dir: -1, face: -1, anim: Math.random(), active: false,
       dead: false, talkCd: rand(0.5, 3), cd: 1.2, throwT: 0, bubble: null, onGround: false, hop: rand(0.3, 1.2) };
-    if (type === 'tel' || type === 'drone') { e.w = 14; e.h = type === 'drone' ? 9 : 10; e.x0 = e.x; e.y0 = row * TS; e.y = e.y0; }
+    if (type === 'tel' || type === 'drone' || type === 'courriel') { e.w = 14; e.h = type === 'tel' ? 10 : 9; e.x0 = e.x; e.y0 = row * TS; e.y = e.y0; }
     else {
       if (type === 'robot') { e.w = 12; e.h = 13; }
       e.y = (row || 9) * TS - e.h;
     }
-    e.pal = pal || (type === 'chef' ? 'chef' : type === 'cariste' ? 'cariste' : type === 'sondeuse' ? 'sondeuse' : pick(LV.pals));
+    e.pal = pal || (type === 'chef' ? 'chef' : type === 'cariste' ? 'cariste' : type === 'sondeuse' ? 'sondeuse' : type === 'gp' ? 'gp' : pick(LV.pals));
     e.speed = LV.slow && tx >= LV.slow[0] && tx < LV.slow[1] ? 16 : 28;
     return e;
   }
   function makeBoss() {
+    if (G.level === 3) {
+      const t = G.revealed;   // ici, « revealed » veut dire : Milhouse s'est déjà relevé une fois
+      return { kind: 'milhouse', x: T(COLS - 6), y: GROUND_Y - 30, w: 16, h: 30, vx: 0, vy: 0, hp: t ? 6 : 10, max: t ? 6 : 10,
+        state: 'attente', t: 0, dur: 2, face: -1, inv: 0, anim: 0, onGround: true, bubble: null, talkCd: 0, battu: false, flags: {}, tetu: t };
+    }
     if (G.level === 2) {
       const c = G.revealed;
       return { kind: c ? 'crispo' : 'president', x: T(COLS - 6), y: GROUND_Y - 30, w: 16, h: 30, vx: 0, vy: 0, hp: c ? 12 : 8, max: c ? 12 : 8,
@@ -914,6 +1140,8 @@
     G.arenaLocked = false; G.checkpointX = 52; G.cp = { x: T(LV.cp), on: false };
     G.lives = 3; G.camX = 0; G.shake = 0; G.banner = null; G.sacRance = null; G.cheque = null; G.showCheque = false; G.paused = false;
     G.npc = null; G.flyMask = null; G.cles = null; G.showCert = false; G.newSign = false;
+    G.gate = LV.gate ? { col: LV.gate, pct: 0, open: false, yelled: false, cd: 0 } : null;
+    G.gardeDone = false; G.furie = false; G.showBadge = false; G.showMemo = false; G.badgeFly = null; G.phone = null; G.yellCd = 4;
     G.stats = { plaintes: 0, total: LV.plaintes.length, ko: 0, peanuts: 0, temps: 0, morts: 0 };
   }
   function newGame() {
@@ -932,7 +1160,7 @@
     if (ty < 0 || ty >= ROWS) return '.';
     return MAP[ty][tx];
   }
-  const isSolid = (ch) => ch === '#' || ch === 'X' || ch === 'C' || ch === '>' || ch === '<';
+  const isSolid = (ch) => ch === '#' || ch === 'X' || ch === 'C' || ch === '>' || ch === '<' || ch === 'D' || ch === 'A';
   // Convoyeur sous les pieds : vitesse d'entraînement (px/s)
   function beltUnder(e) {
     if (!e.onGround) return 0;
@@ -1016,12 +1244,12 @@
     if (p.steam > 0) { p.steam -= dt; if (Math.floor(G.clock * 12) % 2 === 0) steamFrom(p); }
     if (ctl && G.state === 'jeu') {
       p.idleT = Math.abs(p.vx) < 1 && p.onGround ? p.idleT + dt : 0;
-      if (p.idleT > 6) { p.idleT = -4; say(p, pick(LIGNES_ATTENTE), 2.2); }
+      if (p.idleT > 6) { p.idleT = -4; say(p, pick(G.level === 3 ? LIGNES_ATTENTE3 : LIGNES_ATTENTE), 2.2, G.level === 3); }
     }
   }
   function throwPeanut(p) {
     G.shots.push({ x: p.face > 0 ? p.x + p.w : p.x - 8, y: p.y + 7, w: 8, h: 4, vx: p.face * 230 + p.vx * 0.3, vy: -70, t: 1.1 });
-    p.throwCd = 0.28; p.throwAnim = 0.15;
+    p.throwCd = G.furie ? 0.14 : 0.28; p.throwAnim = 0.15;
     G.stats.peanuts++;
     Audio.sfx('lance');
   }
@@ -1068,14 +1296,14 @@
     if (Math.abs(e.x - p.x) > W * 1.5) return;
     e.anim += dt;
     const dx = (p.x + p.w / 2) - (e.x + e.w / 2), dy = (p.y + p.h / 2) - (e.y + e.h / 2);
-    if (e.type === 'agent' || e.type === 'cariste') {
+    if (e.type === 'agent' || e.type === 'cariste' || e.type === 'chaise') {
       e.vy = Math.min(e.vy + GRAV * dt, MAXFALL);
       let sp = e.speed;
-      if (e.type === 'cariste') {
-        // le cariste fonce quand Simon est proche (bip bip bip)
+      if (e.type === 'cariste' || e.type === 'chaise') {
+        // le cariste (ou le collègue en chaise à roulettes) fonce quand Simon est proche
         e.charge = Math.abs(dx) < 120 && Math.abs(dy) < 40;
         if (e.charge && e.onGround && Math.sign(dx) !== e.dir && Math.abs(dx) > 20) e.dir = Math.sign(dx) || e.dir;
-        sp = e.charge ? 66 : 24;
+        sp = e.charge ? (e.type === 'chaise' ? 74 : 66) : 24;
       }
       e.vx = e.dir * sp;
       moveBody(e, dt);
@@ -1086,14 +1314,15 @@
         if (!(isSolid(ch) || ch === '-')) e.dir *= -1;
       }
       e.face = e.dir;
-    } else if (e.type === 'chef' || e.type === 'sondeuse') {
+    } else if (e.type === 'chef' || e.type === 'sondeuse' || e.type === 'gp') {
       e.vy = Math.min(e.vy + GRAV * dt, MAXFALL); e.vx = 0;
       moveBody(e, dt);
       e.face = dx < 0 ? -1 : 1;
       e.cd -= dt; e.throwT -= dt;
-      if (e.type === 'chef' && e.cd <= 0 && Math.abs(dx) < 170 && Math.abs(dy) < 90) {
-        G.hostile.push({ kind: 'papier', x: e.x + 3, y: e.y + 6, w: 6, h: 7, vx: e.face * 95, vy: -120, g: 260, t: 3 });
-        e.cd = 2.4; e.throwT = 0.3;
+      if ((e.type === 'chef' || e.type === 'gp') && e.cd <= 0 && Math.abs(dx) < 170 && Math.abs(dy) < 90) {
+        const gp = e.type === 'gp';
+        G.hostile.push({ kind: gp ? 'billet' : 'papier', x: e.x + 3, y: e.y + 6, w: gp ? 7 : 6, h: gp ? 6 : 7, vx: e.face * 95, vy: -120, g: 260, t: 3 });
+        e.cd = gp ? 2.8 : 2.4; e.throwT = 0.3;
         Audio.sfx('papier');
       } else if (e.type === 'sondeuse' && e.cd <= 0 && Math.abs(dx) < 160 && Math.abs(dy) < 40) {
         // un sondage qui file tout droit, à hauteur de poitrine : on saute par-dessus
@@ -1110,14 +1339,15 @@
         if (e.hop <= 0 && Math.abs(dx) < 150) { e.vy = -230; e.vx = e.face * 48; e.onGround = false; e.hop = rand(0.9, 1.5); }
       }
       moveBody(e, dt);
-    } else if (e.type === 'tel' || e.type === 'drone') {
-      e.x = e.x0 + Math.sin(e.anim * 1.2) * (e.type === 'drone' ? 34 : 28);
+    } else if (e.type === 'tel' || e.type === 'drone' || e.type === 'courriel') {
+      e.x = e.x0 + Math.sin(e.anim * 1.2) * (e.type === 'tel' ? 28 : 34);
       e.y = e.y0 + Math.sin(e.anim * 3) * 6;
       e.face = Math.cos(e.anim * 1.2) >= 0 ? 1 : -1;
-      if (e.type === 'drone') {
+      if (e.type === 'drone' || e.type === 'courriel') {
         e.cd -= dt;
         if (e.cd <= 0 && Math.abs(dx) < 14 && dy > 0) {
-          G.hostile.push({ kind: 'pourrie', x: e.x + 3, y: e.y + 10, w: 8, h: 4, vx: 0, vy: 20, g: 300, t: 3 });
+          const env = e.type === 'courriel';
+          G.hostile.push({ kind: env ? 'enveloppe' : 'pourrie', x: e.x + 3, y: e.y + 10, w: env ? 7 : 8, h: env ? 5 : 4, vx: 0, vy: 20, g: 300, t: 3 });
           e.cd = 1.9;
           Audio.sfx('lance');
         }
@@ -1125,7 +1355,9 @@
     }
     e.talkCd -= dt;
     if (e.talkCd <= 0 && G.enemyTalkCd <= 0 && Math.abs(dx) < 120 && !e.bubble) {
-      const lines = e.type === 'chef' ? LIGNES_CHEF : e.type === 'tel' ? LIGNES_TEL : e.type === 'drone' ? LIGNES_DRONE
+      const lines = e.type === 'gp' ? LIGNES_GP : e.type === 'chaise' ? LIGNES_CHAISE : e.type === 'courriel' ? LIGNES_COURRIEL
+        : e.pal === 'rh' ? LIGNES_RH : e.pal === 'ti' || e.pal === 'ti2' ? LIGNES_TI
+        : e.type === 'chef' ? LIGNES_CHEF : e.type === 'tel' ? LIGNES_TEL : e.type === 'drone' ? LIGNES_DRONE
         : e.type === 'robot' ? LIGNES_ROBOT : e.type === 'sondeuse' ? LIGNES_SONDEUSE : e.type === 'cariste' ? LIGNES_CARISTE
           : e.pal === 'ouvrier' ? LIGNES_OUVRIER : e.pal === 'cadre' ? LIGNES_CADRE : LIGNES_AGENT;
       say(e, pick(lines), 2.2);
@@ -1135,7 +1367,7 @@
   function killEnemy(e, how) {
     e.dead = true;
     puff(e.x + e.w / 2, e.y + e.h / 2, 10);
-    popup(e.x + e.w / 2, e.y - 4, pick(LIGNES_KO), how === 'stomp' ? '#ffd36b' : '#9fe3ff');
+    popup(e.x + e.w / 2, e.y - 4, pick(G.level === 3 ? LIGNES_KO3 : LIGNES_KO), how === 'stomp' ? '#ffd36b' : '#9fe3ff');
     G.stats.ko++;
     Audio.sfx('ecrase');
   }
@@ -1146,15 +1378,120 @@
     G.arenaLocked = true;
     const p = G.player, b = G.boss;
     setBoss(b, 'intro');
-    p.frozen = b.kind === 'president' ? 6.5 : b.kind === 'crispo' ? 2.8 : 4.3;
+    p.frozen = b.kind === 'president' ? 6.5 : b.kind === 'crispo' ? 2.8 : b.kind === 'milhouse' ? (b.tetu ? 2.6 : 8.6) : 4.3;
     p.vx = 0;
     G.hostile = [];
-    Audio.play(b.kind === 'crispo' ? 'final' : 'boss');
+    if (b.kind === 'milhouse') Audio.stop();
+    else Audio.play(b.kind === 'crispo' ? 'final' : 'boss');
   }
   function updateBoss(b, dt) {
     if (b.state === 'attente') return;
     if (b.kind === 'rejean') { updateRejean(b, dt); return; }
+    if (b.kind === 'milhouse') { updateMilhouse(b, dt); return; }
     updateBoss2(b, dt);
+  }
+  // Milhouse : il est convaincu que son XML est correct, et il le prouve... en dansant.
+  function updateMilhouse(b, dt) {
+    const p = G.player;
+    b.t += dt; b.inv -= dt; b.anim += dt; b.talkCd -= dt;
+    const dx = (p.x + p.w / 2) - (b.x + b.w / 2);
+    const angry = b.tetu || b.hp <= b.max / 2;
+    const once = (k, time, fn) => { if (b.t > time && !b.flags[k]) { b.flags[k] = true; fn(); } };
+    let free = false;
+    b.dance = false;
+    switch (b.state) {
+      case 'intro':
+        b.face = dx < 0 ? -1 : 1; b.vx = 0;
+        if (!b.tetu) {
+          once('a', 0.3, () => say(b, 'SALUT! MOI, C\'EST MILHOUSE. TON XML, IL EST PARFAIT.', 2.5));
+          once('b', 3.0, () => { say(p, 'IL MANQUE UNE BALISE FERMANTE!', 2.0, true); p.steam = 1.5; });
+          once('c', 5.2, () => say(b, "NON. J'AI RAISON. PIS JE VAS TE LE PROUVER...", 2.1));
+          once('d', 7.4, () => { say(b, '... EN DANSANT!', 1.3); Audio.play('milhouse'); });
+          if (b.t > 7.4) b.dance = true;
+          if (b.t > 8.6) setBoss(b, 'marche');
+        } else {
+          once('a', 0.2, () => { say(b, "T'ES REVENU? J'AI ENCORE RAISON!", 2.0); Audio.play('milhouse'); });
+          b.dance = true;
+          if (b.t > 2.6) setBoss(b, 'marche');
+        }
+        break;
+      case 'marche':
+        // il avance en se dandinant
+        b.dance = true;
+        if (Math.abs(dx) > 6) b.face = dx < 0 ? -1 : 1;
+        b.vx = b.face * (angry ? 52 : 38);
+        if (b.t > b.dur) {
+          const r = Math.random();
+          setBoss(b, r < 0.28 ? 'moonwalk' : r < 0.53 ? 'notes' : r < 0.8 ? 'balises' : 'saute');
+        }
+        break;
+      case 'moonwalk':
+        // il glisse à reculons d'un bout à l'autre de la salle : on saute par-dessus
+        b.dance = true;
+        if (b.t < 0.7) {
+          b.vx = 0; b.dir = b.x + b.w / 2 > T(ARENA_C0) + W / 2 ? -1 : 1; b.face = -b.dir;
+          once('s', 0, () => { say(b, pick(['MOONWALK!', 'REGARDE BEN ÇA!', 'HI-HI!']), 1.2); Audio.sfx('danse'); });
+        } else {
+          b.vx = b.dir * (angry ? 175 : 150); b.face = -b.dir;
+          if (Math.floor(b.t * 20) % 3 === 0) G.parts.push({ x: b.x + b.w / 2 - b.dir * 8, y: b.y + b.h - 2, vx: -b.dir * 30, vy: -20, t: 0.4, max: 0.4, col: '#ffffff', s: 2, g: 40 });
+          free = true;
+        }
+        break;
+      case 'notes':
+        // la toupie : il tourne sur lui-même et des notes de musique volent en arc
+        b.vx = 0; b.dance = true;
+        b.face = Math.floor(b.t * 10) % 2 ? 1 : -1;
+        once('s', 0.05, () => { if (b.talkCd <= 0) { say(b, pick(LIGNES_MIL_LANCE), 1.5); b.talkCd = 3; } });
+        once('n', 0.5, () => {
+          const f = dx < 0 ? -1 : 1, n = angry ? 4 : 3;
+          for (let i = 0; i < n; i++) G.hostile.push({ kind: 'note', x: b.x + b.w / 2 - 3, y: b.y + 4, w: 6, h: 7, vx: f * (55 + i * 45), vy: -(220 + i * 18), g: 520, t: 4 });
+          Audio.sfx('note');
+        });
+        if (b.t > 1.2) { b.face = dx < 0 ? -1 : 1; setBoss(b, 'marche'); }
+        break;
+      case 'balises':
+        // il « corrige » le XML : des balises volent vers Simon, une au ras du sol (on saute), une en hauteur (on reste en bas)
+        b.vx = 0; b.face = dx < 0 ? -1 : 1; b.dance = true;
+        once('s', 0.05, () => { if (b.talkCd <= 0) { say(b, pick(['LE XML EST VALIDE!', 'TIENS, DES BALISES!', 'PAS BESOIN DE LA FERMER!']), 1.3); b.talkCd = 2.5; } });
+        once('h1', 0.45, () => { G.hostile.push({ kind: 'balise', x: b.x + b.w / 2 - 8, y: GROUND_Y - 9, w: 17, h: 7, vx: b.face * 100, vy: 0, g: 0, t: 4 }); Audio.sfx('danse'); });
+        once('h2', 1.15, () => { G.hostile.push({ kind: 'balise', x: b.x + b.w / 2 - 8, y: GROUND_Y - 38, w: 17, h: 7, vx: b.face * 100, vy: 0, g: 0, t: 4 }); Audio.sfx('danse'); });
+        if (angry) once('h3', 1.85, () => { G.hostile.push({ kind: 'balise', x: b.x + b.w / 2 - 8, y: GROUND_Y - 9, w: 17, h: 7, vx: b.face * 115, vy: 0, g: 0, t: 4 }); Audio.sfx('danse'); });
+        if (b.t > (angry ? 2.3 : 1.7)) setBoss(b, 'marche');
+        break;
+      case 'saute':
+        // le grand écart sauté
+        if (!b.jumped) { b.jumped = true; b.vy = -380; b.vx = clamp(dx / 0.85, -150, 150); b.onGround = false; once('s', 0, () => say(b, 'GRAND ÉCART!', 1.0)); }
+        else if (b.onGround && b.t > 0.2) {
+          G.shake = 0.35; Audio.sfx('atterrit');
+          puff(b.x + 2, b.y + b.h, 5, '#ffffff'); puff(b.x + b.w - 2, b.y + b.h, 5, '#ffffff');
+          b.vx = 0; setBoss(b, 'marche');
+        }
+        b.dance = !b.onGround;
+        break;
+      case 'releve':
+        // le plus déterminé de l'équipe : il se relève une fois
+        b.vx = 0; b.face = dx < 0 ? -1 : 1;
+        once('a', 0.6, () => say(b, 'ATTENDS... ATTENDS...', 1.4));
+        once('b', 2.2, () => { say(b, "J'AI ENCORE RAISON! JE LÂCHE JAMAIS!", 2.2); G.shake = 0.3; Audio.sfx('furie'); });
+        once('c', 4.6, () => { say(p, 'VOYONS DONC! IL EST INCROYABLE!', 1.8, true); p.steam = 1.5; });
+        if (b.t > 6.4) {
+          b.hp = b.max = 6; b.tetu = true; G.revealed = true;
+          Audio.play('milhouse'); setBoss(b, 'marche');
+        }
+        break;
+      case 'battu':
+        // il continue de danser, tout doucement
+        b.vx = 0; b.dance = Math.floor(b.t * 2) % 2 === 0;
+        break;
+      default: break;
+    }
+    if (b.dance && Math.floor(b.anim * 2) !== Math.floor((b.anim - dt) * 2) && b.state !== 'battu' && Math.random() < 0.5) {
+      G.parts.push({ x: b.x + rand(0, b.w), y: b.y - 2, vx: rand(-15, 15), vy: -30, t: 0.8, max: 0.8, col: pick(['#ff4d8d', '#18e0c8', '#ffd36b']), s: 2, g: 0 });
+    }
+    b.vy = Math.min(b.vy + GRAV * dt, MAXFALL);
+    moveBody(b, dt);
+    const hit = bossFloor(b);
+    if (free && (hit || b.t > 3)) { b.vx = 0; setBoss(b, 'marche'); }
   }
   function updateRejean(b, dt) {
     if (b.state === 'attente') return;
@@ -1321,17 +1658,18 @@
   }
   function damageBoss(n) {
     const b = G.boss;
-    if (b.inv > 0 || ['battu', 'intro', 'attente', 'demasque', 'fuite'].includes(b.state)) return false;
+    if (b.inv > 0 || ['battu', 'intro', 'attente', 'demasque', 'fuite', 'releve'].includes(b.state)) return false;
     b.hp -= n;
     b.inv = n > 1 ? 0.7 : 0.15;
     Audio.sfx('bossTouche');
     popup(b.x + b.w / 2, b.y - 6, '-' + n, '#ff6b6b');
     if (b.hp <= 0) {
       if (b.kind === 'president') startUnmask();
+      else if (b.kind === 'milhouse' && !b.tetu) startReleve();
       else defeatBoss();
       return true;
     }
-    const lines = b.kind === 'rejean' ? LIGNES_BOSS_AIE : b.kind === 'president' ? LIGNES_PRES_AIE : LIGNES_CRISPO_AIE;
+    const lines = b.kind === 'rejean' ? LIGNES_BOSS_AIE : b.kind === 'president' ? LIGNES_PRES_AIE : b.kind === 'milhouse' ? LIGNES_MIL_AIE : LIGNES_CRISPO_AIE;
     if (b.talkCd <= 0 && Math.random() < 0.45) { say(b, pick(lines), 1.5); b.talkCd = 2.5; }
     return true;
   }
@@ -1342,6 +1680,13 @@
     p.frozen = 9.6; p.vx = 0; p.inv = Math.max(p.inv, 0.5);
     G.shake = 0.3;
   }
+  function startReleve() {
+    const b = G.boss, p = G.player;
+    b.hp = 0; setBoss(b, 'releve'); b.inv = 0; b.bubble = null;
+    G.hostile = []; G.shots = [];
+    p.frozen = 6.6; p.vx = 0; p.inv = Math.max(p.inv, 0.5);
+    G.shake = 0.3; Audio.stop();
+  }
   function defeatBoss() {
     const b = G.boss;
     b.hp = 0; b.battu = true; setBoss(b, 'battu'); b.bubble = null;
@@ -1349,7 +1694,7 @@
     G.shake = 0.5;
     Audio.stop();
     G.player.vx = 0;
-    setState(G.level === 2 ? 'victoire2' : 'victoire');
+    setState(G.level === 3 ? 'victoire3' : G.level === 2 ? 'victoire2' : 'victoire');
   }
 
   // ------------------------------------------------------------------ partie
@@ -1369,6 +1714,7 @@
     // peanuts de Simon
     for (const s of G.shots) {
       s.t -= dt; s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      if (tileAt(Math.floor((s.x + 4) / TS), Math.floor((s.y + 2) / TS)) === 'A') { s.t = 0; pushGate(12, s.x + 4, s.y); continue; }
       if (isSolid(tileAt(Math.floor((s.x + 4) / TS), Math.floor((s.y + 2) / TS)))) { s.t = 0; puff(s.x + 4, s.y + 2, 3, '#d9a35b'); continue; }
       for (const e of G.enemies) {
         if (!e.dead && e.active && overlap(s, e)) { killEnemy(e, 'peanut'); s.t = 0; break; }
@@ -1405,7 +1751,7 @@
     G.enemies = G.enemies.filter((e) => !e.dead);
 
     const b = G.boss;
-    if (!['attente', 'intro', 'battu', 'demasque', 'fuite'].includes(b.state) && overlap(p, b)) {
+    if (!['attente', 'intro', 'battu', 'demasque', 'fuite', 'releve'].includes(b.state) && overlap(p, b)) {
       if (p.vy > 0 && p.y + p.h - b.y < 12) {
         damageBoss(2);
         p.vy = -340; p.bounce = true; p.inv = Math.max(p.inv, 0.3);
@@ -1433,8 +1779,94 @@
       say(p, LV.cpLigne, 2.4);
     }
 
+    if (G.level === 3) updateBureau(dt);
+    if (G.state !== 'jeu') return;
     if (!G.arenaLocked && !G.boss.battu && p.x > T(ARENA_C0 + 2)) startBoss();
     updateCamera(dt);
+  }
+  // Niveau 3 : la porte du comité, Simon qui pousse ses collègues, la scène de la garde et le mode furie.
+  function pushGate(n, x, y) {
+    const gt = G.gate;
+    if (!gt || gt.open) return;
+    gt.pct = Math.min(100, gt.pct + n);
+    Audio.sfx('tampon');
+    if (x !== undefined) popup(x, y - 4, '+' + n + ' %', '#9fe3ff');
+    if (gt.pct >= 100) openGate();
+  }
+  function openGate() {
+    const gt = G.gate;
+    gt.open = true; gt.pct = 100;
+    for (let ty = 0; ty < ROWS; ty++) if (MAP[ty][gt.col] === 'A') MAP[ty][gt.col] = '.';
+    Audio.sfx('approuve'); G.shake = 0.25;
+    for (let ty = 2; ty < 9; ty++) puff(T(gt.col) + 8, T(ty) + 8, 3, '#f4f4f4');
+    banner('DEMANDE APPROUVÉE!', 1.8, '#9fe3ff');
+    say(G.player, 'ENFIN! ÇA EN A PRIS DU TEMPS!', 2.0);
+  }
+  function updateBureau(dt) {
+    const p = G.player;
+    const gt = G.gate;
+    if (gt && !gt.open) {
+      const gx = T(gt.col);
+      if (Math.abs(p.x + p.w / 2 - gx) < 96) {
+        gt.pct = Math.min(100, gt.pct + 6 * dt);
+        gt.cd -= dt;
+        if (!gt.yelled) {
+          gt.yelled = true; gt.cd = 6;
+          say(p, 'ENVOIE, DÉPÊCHEZ-VOUS!', 2.2, true); p.steam = 1.2;
+          banner('ACCÉLÈRE LE PROCESSUS!', 1.8);
+        } else if (gt.cd <= 0) {
+          gt.cd = 6;
+          say(p, pick(['ENVOIE! ENVOIE!', 'ÇA PREND-TU UN COMITÉ POUR OUVRIR UNE PORTE?', 'DÉPÊCHEZ-VOUS, CÂLINE!', 'ENVOIE, DÉPÊCHEZ-VOUS!']), 2.0, true);
+        }
+        if (gt.pct >= 100) openGate();
+      }
+    }
+    // Simon s'impatiente devant les collègues qui se traînent les pieds
+    G.yellCd -= dt;
+    if (G.yellCd <= 0 && LV.slow && !p.bubble) {
+      const lent = G.enemies.find((e) => e.active && !e.dead && e.speed < 20 && Math.abs(e.x - p.x) < 70);
+      if (lent) { say(p, pick(LIGNES_CRI), 1.8, true); p.steam = 0.8; G.yellCd = 9; }
+    }
+    if (G.furie) {
+      if (p.look === 'normal') p.look = 'rouge';
+      if (Math.floor(G.clock * 0.5) !== Math.floor((G.clock - dt) * 0.5) && p.steam <= 0) p.steam = 0.6;
+    }
+    if (LV.garde && !G.gardeDone && p.x > T(LV.garde) && p.onGround) startGarde();
+  }
+  // Crispo passe retirer la garde à Simon : il entre en furie.
+  function startGarde() {
+    const p = G.player;
+    G.gardeDone = true;
+    setState('garde');
+    p.vx = 0; p.face = 1; p.bubble = null;
+    G.hostile = []; G.shots = [];
+    Audio.play('crispo');
+  }
+  function finishGarde() {
+    const p = G.player;
+    G.npc = null; G.showMemo = false;
+    G.furie = true; p.look = 'rouge'; p.steam = 1.5;
+    setState('jeu');
+    banner('MODE FURIE!', 1.8, '#ff6b6b');
+    Audio.play(LV.music);
+  }
+  function updateGarde(dt) {
+    const p = G.player;
+    if (pressed.start || pressed.pause) { finishGarde(); return; }
+    updatePlayer(p, dt, false);
+    updateNpc(dt);
+    const n = G.npc;
+    at(0.4, () => { G.npc = makeNpc(G.camX + W + 20, -1); G.npc.vx = -90; });
+    if (n && !n.stopped && n.vx < 0 && n.x <= p.x + 56) { n.x = p.x + 56; n.vx = 0; n.stopped = true; n.face = -1; }
+    at(2.2, () => { if (G.npc) say(G.npc, 'AH, SIMON! JUSTEMENT, JE TE CHERCHAIS.', 2.0); });
+    at(4.4, () => { if (G.npc) say(G.npc, 'COUPURES BUDGÉTAIRES : ON TE RETIRE TA GARDE!', 2.4); });
+    at(6.6, () => { G.showMemo = true; Audio.sfx('papier'); });
+    at(11.6, () => { G.showMemo = false; p.look = 'rouge'; p.steam = 3; G.shake = 0.3; say(p, 'MA GARDE?! MES HEURES PAYÉES POUR SURVEILLER LES SYSTÈMES?!', 2.8, true); });
+    at(14.6, () => { if (G.npc) { G.npc.laugh = 3; say(G.npc, 'HA HA HA! BONNE SOIRÉE TRANQUILLE, LOSER!', 2.4); Audio.sfx('rire'); } });
+    if (G.npc && G.npc.laugh > 0 && Math.floor(G.t * 4) !== Math.floor((G.t - dt) * 4)) laughPopups(G.npc);
+    at(16.6, () => { if (G.npc) { G.npc.vx = 170; G.npc.bubble = null; } });
+    at(17.4, () => { G.shake = 0.5; Audio.sfx('furie'); p.steam = 3; say(p, 'LÀ, CHUS EN FURIE!!!', 1.8, true); });
+    at(19.4, () => finishGarde());
   }
   function updateCamera(dt) {
     const p = G.player;
@@ -1477,7 +1909,7 @@
     if (G.level === 1 && !G.sacRance) G.sacRance = { x: 68, y: GROUND_Y - 9 };
     G.npc = null;
     setState('jeu');
-    banner(G.level === 1 ? "C'EST PARTI!" : 'NIVEAU 2!', 1.5);
+    banner(G.level === 1 ? "C'EST PARTI!" : 'NIVEAU ' + G.level + '!', 1.5);
     Audio.play(LV.music);
   }
 
@@ -1555,7 +1987,7 @@
   }
   function startBilan() {
     addTotals();
-    try { window.localStorage.setItem('simonbougon-niveau2', '1'); } catch (e) { /* rien */ }
+    debloquer(2);
     G.npc = null;
     setState('bilan');
     Audio.play('fanfare');
@@ -1635,7 +2067,117 @@
     at(9.6, () => say(p, 'BON. JE SUIS PRESQUE DE BONNE HUMEUR.', 2.6));
     at(12.6, () => { G.npc = makeNpc(-30, 1); G.npc.vx = 140; G.npc.laugh = 3; say(G.npc, 'À LA PROCHAINE, LOSER!', 2.2); Audio.sfx('rire'); });
     at(15.2, () => say(p, '... MÊME PAS FÂCHÉ.', 2.0));
-    at(18.0, () => { setState('fin'); Audio.play('titre'); });
+    at(18.0, () => startBilan2());
+  }
+  function startBilan2() {
+    debloquer(3);
+    G.npc = null;
+    setState('bilan');
+    Audio.play('fanfare');
+  }
+
+  // ------------------------------------------------------------------ niveau 3
+  function startLevel3() {
+    setupLevel(3);
+    setState('intro3');
+    Audio.stop();
+    G.player.look = 'content';
+  }
+  // Premier jour au siège social : Simon pense être PDG... Crispo lui remet sa carte d'employé.
+  function updateIntro3(dt) {
+    const p = G.player;
+    if (pressed.start || pressed.pause) { G.showBadge = false; G.badgeFly = null; startLevel(); return; }
+    updateNpc(dt);
+    const n = G.npc;
+    if (n && n.laugh > 0 && Math.floor(G.t * 4) !== Math.floor((G.t - dt) * 4)) laughPopups(n);
+    if (p.x < 52) { p.x = Math.min(52, p.x + 60 * dt); p.anim += dt; p.vx = 60; } else p.vx = 0;
+    p.y = GROUND_Y - p.h; p.face = 1;
+    if (p.steam > 0) { p.steam -= dt; if (Math.floor(G.clock * 12) % 2 === 0) steamFrom(p); }
+    at(0.1, () => Audio.play('niveau3'));
+    at(2.0, () => say(p, 'PREMIER JOUR COMME PDG. ENFIN UN BUREAU AVEC UNE FENÊTRE!', 2.6));
+    at(4.8, () => { G.npc = makeNpc(W + 20, -1); G.npc.vx = -80; Audio.play('crispo'); });
+    if (n && !n.stopped && n.vx < 0 && n.x <= 112) { n.x = 112; n.vx = 0; n.stopped = true; }
+    at(7.4, () => { if (G.npc) { G.npc.laugh = 2.4; say(G.npc, "HA HA HA! T'AS VRAIMENT CRU QUE T'ÉTAIS PDG?", 2.5); Audio.sfx('rire'); } });
+    at(10.2, () => { if (G.npc) say(G.npc, "LE PDG, C'EST ENCORE MOI. TOI, T'ES... ANALYSTE FONCTIONNEL!", 2.8); });
+    at(13.2, () => { if (G.npc) { G.badgeFly = { x0: G.npc.x + 8, y0: G.npc.y + 6, t: 0 }; Audio.sfx('papier'); } });
+    if (G.badgeFly) {
+      const f = G.badgeFly; f.t += dt;
+      const k = Math.min(1, f.t / 0.9);
+      f.x = f.x0 + ((p.x + p.w / 2) - f.x0) * k;
+      f.y = f.y0 + ((p.y - 2) - f.y0) * k - Math.sin(k * Math.PI) * 30;
+    }
+    at(14.2, () => { G.badgeFly = null; G.showBadge = true; Audio.play('rance'); });
+    at(19.0, () => { G.showBadge = false; p.look = 'rouge'; p.steam = 3; G.shake = 0.3; say(p, 'ANALYSTE FONCTIONNEL?!', 1.8, true); });
+    at(21.0, () => { if (G.npc) say(G.npc, "TON BUREAU EST AU 4E, AVEC L'ÉQUIPE TI. BONNE CHANCE, LOSER!", 2.6); });
+    at(23.8, () => { if (G.npc) { G.npc.vx = 150; G.npc.laugh = 2; G.npc.bubble = null; Audio.sfx('rire'); } });
+    at(25.0, () => { p.look = 'normal'; say(p, "GRRR... BON. AU MOINS, L'ÉQUIPE TI VA ÊTRE EFFICACE.", 2.6); });
+    at(28.0, () => { G.showBadge = false; startLevel(); });
+  }
+
+  // Fin du niveau 3 : Milhouse admet presque qu'il avait tort. Simon lâche prise.
+  function updateVictory3(dt) {
+    const p = G.player, b = G.boss;
+    if (pressed.start || pressed.pause) {
+      if (G.t < 15.6) { startEpilogue3(); return; }
+    }
+    updatePlayer(p, dt, false);
+    updateBoss(b, dt);
+    if (G.camX !== T(ARENA_C0)) updateCamera(dt);
+    at(0.6, () => say(b, "BON... PEUT-ÊTRE QU'IL MANQUAIT UNE BALISE.", 2.4));
+    at(3.4, () => say(b, "... MAIS C'EST QUAND MÊME LA FAUTE DU XML!", 2.4));
+    at(6.2, () => { p.look = 'rouge'; p.steam = 2; popup(p.x + 5, p.y - 10, '...', '#ffffff'); });
+    at(8.0, () => { p.look = 'normal'; p.steam = 0; say(p, 'VOUS SAVEZ QUOI? JE LÂCHE PRISE.', 2.4); });
+    at(10.8, () => {
+      say(p, 'JE PRENDS MA RETRAITE!', 2.2);
+      G.badgeFly = { x0: p.x + p.w / 2, y0: p.y, vx: 70, vy: -260, x: p.x + p.w / 2, y: p.y, free: true };
+      Audio.play('fanfare'); p.look = 'content';
+      for (let i = 0; i < 20; i++) G.parts.push({ x: p.x + p.w / 2, y: p.y, vx: rand(-90, 90), vy: rand(-200, -80), t: rand(0.8, 1.4), max: 1.4, col: pick(['#ffd36b', '#9fe3ff', '#ff6b8a']), s: 2, g: 260 });
+    });
+    if (G.badgeFly && G.badgeFly.free) {
+      const f = G.badgeFly; f.vy += GRAV * 0.7 * dt; f.x += f.vx * dt; f.y += f.vy * dt;
+      if (f.y > H + 20) G.badgeFly = null;
+    }
+    at(13.4, () => { b.state = 'battu'; say(b, "ON TE FAIT UN PARTY DE DÉPART? J'AI DES MOVES!", 2.4); Audio.sfx('danse'); });
+    at(16.2, () => startEpilogue3());
+  }
+  function startEpilogue3() {
+    addTotals();
+    const p = G.player;
+    G.badgeFly = null; G.showBadge = false; G.showMemo = false;
+    Object.assign(p, makePlayer(150));
+    p.look = 'content'; p.y = 112 - p.h;
+    G.camX = 0; G.arenaLocked = false; G.enemies = []; G.hostile = []; G.shots = []; G.parts = []; G.popups = [];
+    G.boss = null; G.cp = null; G.npc = null; G.furie = false;
+    G.phone = null;
+    setState('epilogue3');
+    Audio.play('retraite');
+  }
+  // Quelques semaines plus tard : le chalet, le lac, les pinottes fraîches. Et un dernier appel du bureau.
+  function updateEpilogue3(dt) {
+    const p = G.player;
+    if (pressed.start || pressed.pause) { setState('fin'); Audio.play('titre'); return; }
+    p.vx = 0; p.face = 1;
+    const n = G.npc;
+    if (n) { n.x += n.vx * dt; n.laugh -= dt; if (n.laugh > 0 && Math.floor(G.t * 4) !== Math.floor((G.t - dt) * 4)) laughPopups(n); if (n.x > W + 60) G.npc = null; }
+    at(2.4, () => say(p, 'PAS DE XML. PAS DE COMITÉ. PAS DE GARDE.', 2.6));
+    at(5.4, () => { p.holdBag = true; say(p, 'JUSTE MOI, LE LAC PIS DES PINOTTES FRAÎCHES.', 2.6); });
+    at(8.2, () => { Audio.sfx('crunch'); popup(p.x + 5, p.y - 8, 'CRUNCH', '#d9a35b'); });
+    at(9.4, () => {
+      Audio.sfx('sonnerie'); popup(p.x + 5, p.y - 12, 'DRING! DRING!', '#ffffff');
+      G.phone = { x: p.x + 13, y: p.y + 8, w: 6, h: 8, bubble: null, vx: 0, vy: 0, fly: false };
+    });
+    at(10.6, () => { Audio.sfx('sonnerie'); if (G.phone) say(G.phone, 'SIMON? C\'EST MILHOUSE. LE XML MARCHE PUS. TU REVIENS-TU?', 3.0); });
+    at(14.0, () => { p.holdBag = false; say(p, 'NON.', 1.2); });
+    at(15.0, () => { if (G.phone) { G.phone.fly = true; G.phone.bubble = null; G.phone.vx = 60; G.phone.vy = -200; Audio.sfx('saut'); } });
+    if (G.phone && G.phone.fly) {
+      const ph = G.phone; ph.vy += GRAV * 0.6 * dt; ph.x += ph.vx * dt; ph.y += ph.vy * dt;
+      if (ph.y > 128) { G.phone = null; Audio.sfx('plouf'); for (let i = 0; i < 12; i++) G.parts.push({ x: ph.x, y: 128, vx: rand(-40, 40), vy: rand(-120, -40), t: 0.6, max: 0.6, col: '#bfe6ff', s: 2, g: 300 }); popup(ph.x, 118, 'PLOUF!', '#bfe6ff'); }
+    }
+    at(17.2, () => { G.npc = makeNpc(-40, 1); G.npc.y = 116; G.npc.vx = 45; G.npc.canot = true; });
+    at(18.6, () => { if (G.npc) { G.npc.laugh = 2.2; say(G.npc, 'HA HA! BONNE RETRAITE, LOSER!', 2.4); Audio.sfx('rire'); } });
+    at(21.4, () => say(p, '... MERCI, CRISPO.', 2.0));
+    at(24.0, () => say(p, 'BEN QUOI? JE SUIS ZEN, ASTEURE.', 2.4));
+    at(27.4, () => { setState('fin'); Audio.play('titre'); });
   }
 
   function update(dt) {
@@ -1647,10 +2189,15 @@
         at(0, () => Audio.play('titre'));
         if (pressed.start || pressed.jump) { newGame(); setState('intro'); Audio.stop(); }
         else if (pressed.lvl2 && niveau2Debloque()) { G.totals = null; startLevel2(); }
+        else if (pressed.lvl3 && debloque(3)) { G.totals = null; startLevel3(); }
         break;
+      case 'intro3': updateIntro3(dt); break;
+      case 'garde': updateGarde(dt); break;
+      case 'victoire3': updateVictory3(dt); break;
+      case 'epilogue3': updateEpilogue3(dt); break;
       case 'intro2': updateIntro2(dt); break;
       case 'bilan':
-        if (G.t > 1.2 && (pressed.start || pressed.jump)) startLevel2();
+        if (G.t > 1.2 && (pressed.start || pressed.jump)) { if (G.level === 2) startLevel3(); else startLevel2(); }
         break;
       case 'victoire2': updateVictory2(dt); break;
       case 'epilogue2': updateEpilogue2(dt); break;
@@ -1673,7 +2220,7 @@
       G.parts = G.parts.filter((pt) => pt.t > 0);
       for (const pp of G.popups) { pp.t -= dt; pp.y -= 22 * dt; }
       G.popups = G.popups.filter((pp) => pp.t > 0);
-      const ents = [G.player, G.boss, G.npc, ...G.enemies];
+      const ents = [G.player, G.boss, G.npc, G.phone, ...G.enemies];
       for (const e of ents) if (e && e.bubble) { e.bubble.t -= dt; if (e.bubble.t <= 0) e.bubble = null; }
       if (G.shake > 0) G.shake -= dt;
       if (G.banner) { G.banner.t -= dt; if (G.banner.t <= 0) G.banner = null; }
@@ -1897,6 +2444,53 @@
           rect(ctx, x + 19, GROUND_Y - 54, 2, 54, '#6c7782');
           rect(ctx, x + 12, GROUND_Y - 70, 16, 10, '#111'); drawText('99', x + 20, GROUND_Y - 71, '#ff5050', { align: 'center' });
           break;
+        case 'tour': {
+          // la tour du siège social : verre bleuté, enseigne, porte tournante
+          rect(ctx, x - 1, 0, 114, GROUND_Y, OUT); rect(ctx, x, 0, 112, GROUND_Y, '#5d7f9c');
+          for (let wy = 4; wy < GROUND_Y - 50; wy += 12) for (let wx = 6; wx < 108; wx += 14) {
+            rect(ctx, x + wx, wy, 10, 8, (wx + wy) % 3 ? '#a9d3ec' : '#d8eef9'); rect(ctx, x + wx, wy, 2, 8, '#ffffff55');
+          }
+          rect(ctx, x + 6, GROUND_Y - 62, 100, 22, '#1f3a2a'); rect(ctx, x + 4, GROUND_Y - 64, 104, 2, '#c9a227');
+          drawText('PINOTTES ROYALES', x + 56, GROUND_Y - 63, '#f2c94c', { align: 'center' });
+          drawText('SIÈGE SOCIAL', x + 56, GROUND_Y - 52, '#ffffff', { align: 'center' });
+          rect(ctx, x + 34, GROUND_Y - 36, 44, 36, '#3b4a57'); rect(ctx, x + 37, GROUND_Y - 33, 38, 33, '#9fd3ea');
+          const k = Math.floor(G.clock * 3) % 3;
+          rect(ctx, x + 40 + k * 11, GROUND_Y - 33, 2, 33, '#3b4a57'); rect(ctx, x + 55, GROUND_Y - 33, 2, 33, '#3b4a57');
+          break;
+        }
+        case 'tableau': {
+          // tableau blanc : le fameux XML
+          rect(ctx, x - 1, d.y - 1, 70, 52, '#555'); rect(ctx, x, d.y, 68, 50, '#ffffff');
+          drawText('<CLIENT>', x + 3, d.y + 1, '#1f3a8a');
+          drawText('<NOM>BOB', x + 9, d.y + 11, '#1f3a8a');
+          drawText('</CLIENT>', x + 3, d.y + 21, '#1f3a8a');
+          drawText('???', x + 3, d.y + 33, '#c0392b');
+          rect(ctx, x + 56, d.y + 12, 9, 1, '#c0392b'); rect(ctx, x + 56, d.y + 20, 9, 1, '#c0392b'); rect(ctx, x + 56, d.y + 12, 1, 9, '#c0392b'); rect(ctx, x + 64, d.y + 12, 1, 9, '#c0392b');
+          rect(ctx, x + 2, d.y + 50, 64, 3, '#9aa3ad'); rect(ctx, x + 8, d.y + 49, 6, 2, '#2e86c1'); rect(ctx, x + 16, d.y + 49, 6, 2, '#c0392b');
+          break;
+        }
+        case 'imprimante': {
+          const y = GROUND_Y - 30;
+          rect(ctx, x - 1, y - 1, 34, 31, OUT); rect(ctx, x, y, 32, 30, '#d5d8dc'); rect(ctx, x, y, 32, 6, '#aab0b6');
+          rect(ctx, x + 4, y - 6, 24, 6, '#ffffff'); rect(ctx, x + 6, y + 10, 20, 3, '#333');
+          rect(ctx, x + 24, y + 18, 4, 3, Math.floor(G.clock * 3) % 2 ? '#ff4040' : '#5a1010');
+          drawText('BOURRAGE', x + 16, y - 18, '#c0392b', { align: 'center', shadow: '#fff' });
+          break;
+        }
+        case 'disco': {
+          // boule disco de la salle 4B (Milhouse l'a apportée « pour les réunions »)
+          rect(ctx, x + 7, 10, 1, d.y - 10, '#555');
+          rect(ctx, x + 1, d.y, 14, 14, '#888');
+          for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) rect(ctx, x + 1 + i * 2, d.y + j * 2, 2, 2, (i + j + Math.floor(G.clock * 6)) % 3 ? '#cfd8dc' : '#ffffff');
+          const b = G.boss;
+          if (b && b.kind === 'milhouse' && G.arenaLocked && !b.battu) {
+            for (let i = 0; i < 6; i++) {
+              const a = G.clock * 1.5 + i;
+              rect(ctx, x + 8 + Math.round(Math.cos(a) * (40 + i * 18)), 30 + Math.round(Math.abs(Math.sin(a * 1.3)) * 100), 3, 3, ['#ff4d8d', '#18e0c8', '#ffd36b'][i % 3]);
+            }
+          }
+          break;
+        }
         case 'portrait2':
           rect(ctx, x, d.y, 32, 44, '#c9a227'); rect(ctx, x + 3, d.y + 3, 26, 38, '#5d3b2a');
           ctx.drawImage(CRISPO.mA, 0, 0, 22, 28, x + 5, d.y + 6, 22, 28);
@@ -1931,6 +2525,8 @@
           if (ty === ROWS - 1) ctx.drawImage(sec ? sec.bas : TILE.trottoirBas, x, y + TS);
         } else if (ch === 'X') ctx.drawImage(TILE.classeur, x, y);
         else if (ch === 'C') ctx.drawImage(TILE.caisse, x, y);
+        else if (ch === 'D') ctx.drawImage(TILE.doc, x, y);
+        else if (ch === 'A') ctx.drawImage(TILE.porte, x, y);
         else if (ch === '>' || ch === '<') drawBelt(x, y, ch === '>' ? 1 : -1, ty === 9);
         else if (ch === '-') {
           const lvl2 = G.level === 2;
@@ -1975,6 +2571,16 @@
     rect(ctx, x + 4, GROUND_Y - 38, 8, 5, '#ffffff');
   }
 
+  function drawGate(cx) {
+    const gt = G.gate;
+    const x = Math.round(T(gt.col) - cx) - 62, y = 64;
+    if (x < -80 || x > W + 10) return;
+    rect(ctx, x - 1, y - 1, 60, 30, '#111'); rect(ctx, x, y, 58, 28, '#fff7d6');
+    drawText('APPROBATION', x + 29, y, '#7d1820', { align: 'center' });
+    rect(ctx, x + 4, y + 11, 50, 5, '#555'); rect(ctx, x + 5, y + 12, Math.round(48 * gt.pct / 100), 3, '#3c8d40');
+    drawText(Math.floor(gt.pct) + ' %', x + 29, y + 16, '#111', { align: 'center' });
+    if (Math.abs(G.player.x - T(gt.col)) < 120 && Math.floor(G.clock * 2) % 2) drawText('X : ACCÉLÉRER', x + 29, y + 30, '#ffffff', { align: 'center', shadow: '#000' });
+  }
   function drawPickups(cx) {
     for (const it of G.pickups) {
       const x = it.x - cx;
@@ -1989,10 +2595,25 @@
       if (x < -30 || x > W + 30) continue;
       if (e.type === 'tel') drawSprite(Math.floor(e.anim * 12) % 2 ? TEL.A : TEL.B, x - 2, e.y - 2, e.face < 0);
       else if (e.type === 'drone') drawSprite(Math.floor(e.anim * 16) % 2 ? DRONE.A : DRONE.B, x - 2, e.y - 2, e.face < 0);
+      else if (e.type === 'courriel') drawSprite(Math.floor(e.anim * 10) % 2 ? COURRIEL.A : COURRIEL.B, x - 1, e.y - 2, e.face < 0);
       else if (e.type === 'robot') drawSprite(e.onGround ? ROBOT.A : ROBOT.B, x - 2, e.y - 1, e.face < 0);
       else {
         const set = AGENTS[e.pal];
         const walking = (e.type === 'agent' || e.type === 'cariste') && Math.floor(e.anim * (e.charge ? 12 : 6)) % 2;
+        if (e.type === 'chaise') {
+          // collègue assis sur sa chaise à roulettes : le dossier derrière lui, les roulettes en dessous
+          const bx = e.face > 0 ? x - 6 : x + 12;
+          rect(ctx, Math.round(bx), Math.round(e.y + 2), 6, 14, '#2c3e50'); rect(ctx, Math.round(bx + 1), Math.round(e.y + 3), 4, 12, '#34495e');
+          rect(ctx, Math.round(x - 4), Math.round(e.y + 14), 20, 3, '#2c3e50'); rect(ctx, Math.round(x + 5), Math.round(e.y + 17), 2, 3, '#555');
+          rect(ctx, Math.round(x - 2), Math.round(e.y + 20), 16, 1, '#555');
+          const r = Math.floor(G.clock * 12) % 2;
+          rect(ctx, Math.round(x - 3 + r), Math.round(e.y + 20), 3, 2, '#111'); rect(ctx, Math.round(x + 11 - r), Math.round(e.y + 20), 3, 2, '#111');
+          ctx.save(); ctx.beginPath(); ctx.rect(Math.round(x - 6), Math.round(e.y - 6), 26, 22); ctx.clip();
+          drawSprite(set.A, x - 3, e.y - 3, e.face < 0);
+          ctx.restore();
+          if (e.charge && Math.floor(G.clock * 6) % 2) { rect(ctx, Math.round(x - e.face * 10), Math.round(e.y + 12), 4, 1, '#c9c9c9'); rect(ctx, Math.round(x - e.face * 14), Math.round(e.y + 16), 5, 1, '#c9c9c9'); }
+          continue;
+        }
         drawSprite(walking ? set.B : set.A, x - 3, e.y - 3, e.face < 0);
         if (e.type === 'cariste') {
           // transpalette poussé devant lui
@@ -2001,9 +2622,9 @@
           rect(ctx, Math.round(fx + 2), Math.round(e.y + 21), 2, 2, '#111'); rect(ctx, Math.round(fx + 10), Math.round(e.y + 21), 2, 2, '#111');
           if (e.charge && Math.floor(G.clock * 6) % 2) rect(ctx, Math.round(x + 4), Math.round(e.y - 5), 4, 2, '#ff7f1a');
         }
-        if (e.type === 'chef' || e.type === 'sondeuse') {
+        if (e.type === 'chef' || e.type === 'sondeuse' || e.type === 'gp') {
           const hx = e.face > 0 ? x + 11 : x - 5;
-          if (e.throwT > 0) ctx.drawImage(e.type === 'sondeuse' ? IMG.sondage : IMG.papier, Math.round(hx), Math.round(e.y + 2));
+          if (e.throwT > 0) ctx.drawImage(e.type === 'sondeuse' ? IMG.sondage : e.type === 'gp' ? IMG.billet : IMG.papier, Math.round(hx), Math.round(e.y + 2));
           else { rect(ctx, Math.round(hx + 1), Math.round(e.y + 12), 7, 9, '#8d6e63'); rect(ctx, Math.round(hx + 2), Math.round(e.y + 13), 5, 7, '#ffffff'); }
         }
       }
@@ -2025,6 +2646,32 @@
     if (!b) return;
     const x = b.x - cx;
     if (x < -40 || x > W + 40) return;
+    if (b.kind === 'milhouse') {
+      let img;
+      if (b.inv > 0 && Math.floor(G.clock * 20) % 2) img = MILHOUSE.flash;
+      else {
+        const fache = b.tetu || b.hp <= b.max / 2;
+        const pas = b.dance ? Math.floor(b.anim * 6) % 2 : Math.abs(b.vx) > 1 && Math.floor(b.anim * 6) % 2;
+        img = fache ? (pas ? MILHOUSE.fB : MILHOUSE.fA) : (pas ? MILHOUSE.B : MILHOUSE.A);
+      }
+      const bob = b.dance && b.onGround ? (Math.floor(b.anim * 6) % 2) : 0;
+      if (b.state === 'releve' && b.t < 2.0) {
+        // étendu par terre... mais pas pour longtemps
+        ctx.save(); ctx.translate(Math.round(x + 8), Math.round(b.y + b.h - 10)); ctx.rotate((b.face > 0 ? 1 : -1) * Math.PI / 2);
+        ctx.drawImage(img, -Math.floor(img.width / 2), -img.height); ctx.restore();
+        return;
+      }
+      drawSprite(img, x - 2, b.y - 2 + bob, b.face < 0);
+      if (b.dance) {
+        // le bras levé du disco, qui alterne
+        const up = Math.floor(b.anim * 3) % 2;
+        const sx = Math.round(b.face > 0 ? x + 15 : x - 1), sy = Math.round(b.y + 15 + bob);
+        const dir = b.face > 0 ? 1 : -1;
+        for (let i = 0; i < 5; i++) rect(ctx, sx + dir * i, sy - (up ? i * 2 : i), 2, 2, '#f0c19e');
+        rect(ctx, sx + dir * 5, sy - (up ? 11 : 6), 2, 2, '#f0c19e');
+      }
+      return;
+    }
     if (b.kind !== 'rejean') {
       const img = b.inv > 0 && Math.floor(G.clock * 20) % 2 ? (b.kind === 'president' ? CRISPO.mflash : CRISPO.flash) : crispoImg(b, Math.abs(b.vx) > 120 ? 12 : 6);
       drawSprite(img, x - 3, b.y - 2, b.face < 0);
@@ -2057,11 +2704,16 @@
     for (const s of G.shots) drawSprite(IMG.peanut, s.x - cx - 1, s.y - 1, Math.floor(G.clock * 16) % 2 === 0);
     for (const h of G.hostile) {
       if (h.kind === 'ha') drawText('HA', h.x - cx, h.y - 2, '#ff4d5e', { shadow: '#000' });
+      else if (h.kind === 'note') drawText('♪', h.x - cx, h.y - 2, ['#ff4d8d', '#18e0c8', '#ffd36b'][Math.abs(Math.floor(h.x / 7)) % 3], { shadow: '#000' });
+      else if (h.kind === 'balise') drawText('</>', h.x - cx, h.y - 2, '#c0392b', { shadow: '#fff' });
+      else if (h.kind === 'billet') drawSprite(IMG.billet, h.x - cx - 1, h.y - 1, Math.floor(G.clock * 10) % 2 === 0);
+      else if (h.kind === 'enveloppe') ctx.drawImage(IMG.enveloppe, Math.round(h.x - cx - 1), Math.round(h.y - 1));
       else if (h.kind === 'sondage') ctx.drawImage(IMG.sondage, Math.round(h.x - cx - 1), Math.round(h.y - 1));
       else drawSprite(h.kind === 'pourrie' ? IMG.pourrie : IMG.papier, h.x - cx - 1, h.y - 1, Math.floor(G.clock * 10) % 2 === 0);
     }
     if (G.cheque) ctx.drawImage(IMG.cheque, Math.round(G.cheque.x - cx - 7), Math.round(G.cheque.y));
     if (G.cles) ctx.drawImage(IMG.cles, Math.round(G.cles.x - cx - 5), Math.round(G.cles.y));
+    if (G.badgeFly && G.badgeFly.x !== undefined) ctx.drawImage(IMG.badge, Math.round(G.badgeFly.x - cx - 4), Math.round(G.badgeFly.y));
     if (G.flyMask) drawSprite(CRISPO.masque, G.flyMask.x - cx, G.flyMask.y, Math.floor(G.flyMask.rot * 6) % 2 === 0);
   }
   function drawParticles(cx) {
@@ -2100,6 +2752,7 @@
     drawDecor(cx);
     drawTiles(cx);
     if (G.cp) drawCheckpoint(cx);
+    if (G.gate && !G.gate.open) drawGate(cx);
     drawPickups(cx);
     drawEnemies(cx);
     drawBoss(cx);
@@ -2132,7 +2785,7 @@
     drawSpeaker(304, 2);
     const b = G.boss;
     if (G.arenaLocked && b && b.state !== 'attente' && !b.battu && b.state !== 'demasque') {
-      drawText(b.kind === 'rejean' ? 'PDG' : b.kind === 'president' ? 'PRÉSIDENT' : 'CRISPO', 112, 15, '#ffffff', { shadow: '#000', align: 'right' });
+      drawText(b.kind === 'rejean' ? 'PDG' : b.kind === 'president' ? 'PRÉSIDENT' : b.kind === 'milhouse' ? 'MILHOUSE' : 'CRISPO', 112, 15, '#ffffff', { shadow: '#000', align: 'right' });
       rect(ctx, 116, 18, 102, 6, '#000000'); rect(ctx, 117, 19, 100, 4, '#552222');
       rect(ctx, 117, 19, Math.round(100 * Math.max(0, b.hp) / b.max), 4, '#e74c3c');
     }
@@ -2190,7 +2843,8 @@
     drawText('M / P', cx, 127, '#ffd36b'); drawText('SON / PAUSE', cx + 50, 127, '#ffffff');
     drawText('ENTRÉE', cx, 138, '#ffd36b'); drawText('PASSER LES SCÈNES', cx + 50, 138, '#ffffff');
     if (Math.floor(G.clock * 2) % 2 === 0) drawText('APPUIE SUR ENTRÉE POUR JOUER', W / 2, 156, '#ffffff', { align: 'center', shadow: '#000' });
-    if (niveau2Debloque()) drawText('TOUCHE 2 : ALLER AU NIVEAU 2', W / 2, 168, '#9fe3ff', { align: 'center' });
+    if (debloque(3)) drawText('TOUCHE 2 OU 3 : ALLER AU NIVEAU 2 OU 3', W / 2, 168, '#9fe3ff', { align: 'center' });
+    else if (niveau2Debloque()) drawText('TOUCHE 2 : ALLER AU NIVEAU 2', W / 2, 168, '#9fe3ff', { align: 'center' });
     drawSpeaker(304, 2);
   }
   function drawGameOver() {
@@ -2217,6 +2871,97 @@
     rect(ctx, x + 10, y + 88, 22, 22, '#c0392b'); rect(ctx, x + 14, y + 92, 14, 14, '#e74c3c');
     drawText('+ LES CLÉS DE L\'USINE!', W / 2, y + h + 6, '#ffd36b', { align: 'center', shadow: '#000' });
   }
+  // Carte d'employé de Simon (niveau 3)
+  function drawBadge() {
+    rect(ctx, 0, 0, W, H, 'rgba(0,0,0,0.55)');
+    const x = 50, y = 26, w = 220, h = 112;
+    rect(ctx, x - 2, y - 2, w + 4, h + 4, '#2f6fb3'); rect(ctx, x, y, w, h, '#ffffff');
+    rect(ctx, x, y, w, 16, '#1f3a2a');
+    drawText("CARTE D'EMPLOYÉ", x + w / 2, y + 2, '#f2c94c', { align: 'center' });
+    rect(ctx, x + 8, y + 24, 40, 46, '#9fd3ea');
+    const sp = SIMON.rouge.repos;
+    ctx.drawImage(sp, 0, 0, sp.width, 22, x + 10, y + 28, sp.width * 2, 44);
+    drawText('NOM : SIMON', x + 56, y + 24, '#111');
+    drawText('TITRE : ANALYSTE', x + 56, y + 36, '#111');
+    drawText('FONCTIONNEL', x + 98, y + 46, '#111');
+    drawText('(PAS PDG)', x + 98, y + 56, '#c0392b');
+    drawText('ÉQUIPE : TI, 4E ÉTAGE', x + 8, y + 76, '#111');
+    drawText("POSTE : À CÔTÉ DE L'IMPRIMANTE", x + 8, y + 88, '#111');
+    for (let i = 0; i < 18; i++) rect(ctx, x + 8 + i * 3, y + 101, i % 3 ? 1 : 2, 8, '#111');
+    drawText('PINOTTES ROYALES INC.', x + w - 6, y + 100, '#7a7a7a', { align: 'right' });
+  }
+  // Avis de Crispo : retrait de la garde (niveau 3)
+  function drawMemo() {
+    rect(ctx, 0, 0, W, H, 'rgba(0,0,0,0.55)');
+    const x = 30, y = 20, w = 260, h = 124;
+    rect(ctx, x - 2, y - 2, w + 4, h + 4, '#7d1820'); rect(ctx, x, y, w, h, '#fffdf4');
+    drawText('NOTE DE SERVICE', W / 2, y + 3, '#7d1820', { align: 'center', scale: 2 });
+    rect(ctx, x + 10, y + 22, w - 20, 1, '#7d1820');
+    drawText('À : SIMON (ANALYSTE FONCTIONNEL)', x + 8, y + 28, '#111');
+    drawText('OBJET : RETRAIT DE TA GARDE', x + 8, y + 40, '#111');
+    drawText('TES HEURES PAYÉES POUR SURVEILLER', x + 8, y + 56, '#444');
+    drawText('LES SYSTÈMES SONT ABOLIES. LES', x + 8, y + 66, '#444');
+    drawText('SYSTÈMES VONT SE SURVEILLER TOUT SEULS.', x + 8, y + 76, '#444');
+    drawText('MERCI DE TA COMPRÉHENSION.', x + 8, y + 92, '#444');
+    for (let i = 0; i < 30; i++) rect(ctx, x + w - 84 + i * 2, y + 108 - Math.round(Math.abs(Math.sin(i * 0.8)) * 5), 2, 1, '#1f3a8a');
+    drawText('CRISPO, PDG', x + w - 54, y + 110, '#555', { align: 'center' });
+  }
+  // Épilogue du niveau 3 : le chalet au bord du lac
+  function drawRetraite() {
+    rect(ctx, 0, 0, W, 40, '#ff9f6b'); rect(ctx, 0, 40, W, 30, '#ffc48f'); rect(ctx, 0, 70, W, 30, '#ffe3bf');
+    rect(ctx, 236, 72, 30, 3, '#fff2c4');
+    for (let i = 0; i < 6; i++) rect(ctx, 240 - i, 76 + i * 3, 22 + i * 2, 3, '#ffd36b');
+    // collines et sapins
+    for (let i = 0; i < 12; i++) {
+      const tx = i * 30 - 6, th = 22 + (i * 7) % 14;
+      for (let k = 0; k < th; k += 2) rect(ctx, tx + 8 - Math.floor(k / 3), 100 - th + k, 2 + Math.floor(k / 3) * 2, 2, i % 2 ? '#2e5d3a' : '#27503a');
+      rect(ctx, tx + 8, 100, 2, 2, '#3b2a1f');
+    }
+    rect(ctx, 0, 100, W, 4, '#27503a');
+    // le lac
+    rect(ctx, 0, 104, W, H - 104, '#3f7fb3');
+    for (let i = 0; i < 18; i++) {
+      const lx = ((i * 47 + Math.floor(G.clock * 8)) % (W + 30)) - 15, ly = 108 + (i * 13) % 60;
+      rect(ctx, lx, ly, 10, 1, '#7fb3db');
+    }
+    for (let i = 0; i < 6; i++) rect(ctx, 228 + i * 2, 108 + i * 6, 14 - i, 1, '#ffd36b');
+    // le chalet
+    rect(ctx, 6, 62, 70, 50, '#8a5a34'); for (let yy = 64; yy < 112; yy += 5) rect(ctx, 6, yy, 70, 1, '#6b4423');
+    for (let k = 0; k < 16; k++) rect(ctx, 41 - k * 2 - 4, 46 + k, k * 4 + 8 > 80 ? 80 : k * 4 + 8, 1, '#5c2e1f');
+    rect(ctx, 30, 84, 14, 28, '#3b2a1f'); rect(ctx, 52, 74, 16, 14, '#fff2c4'); rect(ctx, 59, 74, 2, 14, '#6b4423');
+    rect(ctx, 14, 74, 12, 12, '#fff2c4');
+    // le quai
+    rect(ctx, 76, 112, 128, 5, '#b07a48'); rect(ctx, 76, 112, 128, 1, '#d6a364');
+    for (let px = 80; px < 204; px += 20) rect(ctx, px, 117, 3, 18, '#6b4423');
+    // la chaise berçante
+    const bx = 126;
+    rect(ctx, bx, 86, 3, 26, '#6b4423'); rect(ctx, bx, 100, 16, 3, '#8a5a34'); rect(ctx, bx + 13, 100, 3, 12, '#6b4423');
+    rect(ctx, bx - 3, 111, 22, 1, '#3b2a1f');
+    // la canne à pêche
+    const p = G.player;
+    if (p) {
+      rect(ctx, Math.round(p.x + 10), Math.round(p.y + 10), 1, 1, '#3b2a1f');
+      for (let i = 0; i < 26; i++) rect(ctx, Math.round(p.x + 10 + i), Math.round(p.y + 10 - i * 0.7), 1, 1, '#5c3a22');
+      const ex = Math.round(p.x + 36), ey = Math.round(p.y + 10 - 18);
+      for (let yy = ey; yy < 120; yy += 2) rect(ctx, ex, yy, 1, 1, '#ffffff88');
+      rect(ctx, ex - 1, 120 + (Math.floor(G.clock * 2) % 2), 3, 2, '#e74c3c');
+    }
+    // Crispo en canot
+    const n = G.npc;
+    if (n) {
+      const img = crispoImg(n, 10);
+      ctx.drawImage(img, 0, 0, img.width, 22, Math.round(n.x - 3), Math.round(n.y - 2), img.width, 22);
+      rect(ctx, Math.round(n.x - 12), Math.round(n.y + 18), 40, 6, '#c0392b'); rect(ctx, Math.round(n.x - 9), Math.round(n.y + 24), 34, 2, '#8a1c1c');
+      const r = Math.floor(G.clock * 3) % 2;
+      rect(ctx, Math.round(n.x + 18), Math.round(n.y + 6 + r * 2), 2, 18, '#6b4423');
+    }
+    if (p) drawPlayer(0);
+    if (G.phone) ctx.drawImage(IMG.telephone, Math.round(G.phone.x), Math.round(G.phone.y));
+    drawParticles(0);
+    if (n) drawBubble(n, 0);
+    if (G.phone) drawBubble(G.phone, 0);
+    if (p) drawBubble(p, 0);
+  }
   function drawStatsRows(rows, y0) {
     rect(ctx, 34, y0 - 3, 252, rows.length * 12 + 6, 'rgba(0,0,0,0.4)');
     rows.forEach(([k, v], i) => { drawText(k, 42, y0 + i * 12, '#ffffff'); drawText(v, 278, y0 + i * 12, '#ffd36b', { align: 'right' }); });
@@ -2224,39 +2969,41 @@
   function drawBilan() {
     rect(ctx, 0, 0, W, H, '#1b1f3a');
     drawFallingNuts();
-    drawText('NIVEAU 1 TERMINÉ!', W / 2, 8, '#ffd36b', { align: 'center', scale: 2, shadow: '#7d1820' });
-    drawText('MAIS QUI EST CE CRISPO?', W / 2, 32, '#9fe3ff', { align: 'center' });
+    const deux = G.level === 2;
+    drawText(deux ? 'NIVEAU 2 TERMINÉ!' : 'NIVEAU 1 TERMINÉ!', W / 2, 8, '#ffd36b', { align: 'center', scale: 2, shadow: '#7d1820' });
+    drawText(deux ? 'SIMON, PDG? PAS SI VITE...' : 'MAIS QUI EST CE CRISPO?', W / 2, 32, '#9fe3ff', { align: 'center' });
     const s = G.stats;
     drawStatsRows([
       ['PLAINTES RAMASSÉES', s.plaintes + ' / ' + s.total],
       ['EMPLOYÉS TRANSFÉRÉS', String(s.ko)],
       ['PEANUTS LANCÉES', String(s.peanuts)],
       ['TEMPS', fmtTime(s.temps)],
-      ['COMPENSATION', '2,49 $ + 1 COUPON'],
+      deux ? ['BUTIN', "LES CLÉS DE L'USINE"] : ['COMPENSATION', '2,49 $ + 1 COUPON'],
     ], 52);
-    drawText('À SUIVRE : NIVEAU 2', W / 2, 124, '#ffffff', { align: 'center', scale: 2, shadow: '#000' });
-    drawText("L'USINE ET LE SIÈGE SOCIAL", W / 2, 144, '#888', { align: 'center' });
+    drawText(deux ? 'À SUIVRE : NIVEAU 3' : 'À SUIVRE : NIVEAU 2', W / 2, 124, '#ffffff', { align: 'center', scale: 2, shadow: '#000' });
+    drawText(deux ? 'PREMIER JOUR AU BUREAU' : "L'USINE ET LE SIÈGE SOCIAL", W / 2, 144, '#888', { align: 'center' });
     if (G.t > 1.2 && Math.floor(G.clock * 2) % 2 === 0) drawText('ENTRÉE : CONTINUER', W / 2, 162, '#ffffff', { align: 'center', shadow: '#000' });
   }
   function drawEnd() {
     rect(ctx, 0, 0, W, H, '#1b1f3a');
     drawFallingNuts();
-    drawText('FÉLICITATIONS, SIMON!', W / 2, 6, '#ffd36b', { align: 'center', scale: 2, shadow: '#7d1820' });
-    drawText('TU ES MAINTENANT PDG DES PINOTTES ROYALES.', W / 2, 30, '#9fe3ff', { align: 'center' });
+    drawText('BONNE RETRAITE, SIMON!', W / 2, 6, '#ffd36b', { align: 'center', scale: 2, shadow: '#7d1820' });
+    drawText('PUS DE XML. PUS DE GARDE. PUS DE STRESS.', W / 2, 30, '#9fe3ff', { align: 'center' });
     const s = G.totals || G.stats;
     drawStatsRows([
       ['PLAINTES RAMASSÉES', s.plaintes + ' / ' + s.total],
       ['EMPLOYÉS TRANSFÉRÉS', String(s.ko)],
       ['PEANUTS LANCÉES', String(s.peanuts)],
       ['TEMPS TOTAL', fmtTime(s.temps)],
-      ['BUTIN', '2,49 $ + LES CLÉS'],
+      ['BUTIN', '2,49 $ + 1 RETRAITE'],
     ], 46);
     const sp = SIMON.content.repos;
     ctx.drawImage(sp, 14, 112, sp.width * 2, sp.height * 2);
-    const cr = CRISPO.rA;
-    if (Math.floor(G.clock) % 4 === 3) ctx.drawImage(cr, W - 14 - cr.width * 2, 108, cr.width * 2, cr.height * 2);
-    drawText('FIN... POUR VRAI?', W / 2, 116, '#ffffff', { align: 'center', scale: 2, shadow: '#000' });
-    drawText('SIMON LE BOUGON... PAS MAL MOINS BOUGON.', W / 2, 138, '#888', { align: 'center' });
+    const ml = Math.floor(G.clock * 4) % 2 ? MILHOUSE.B : MILHOUSE.A;
+    if (Math.floor(G.clock) % 4 === 3) ctx.drawImage(ml, W - 14 - ml.width * 2, 108 - (Math.floor(G.clock * 4) % 2) * 2, ml.width * 2, ml.height * 2);
+    drawText('FIN!', W / 2, 112, '#ffffff', { align: 'center', scale: 2, shadow: '#000' });
+    drawText("POUR L'INSTANT...", W / 2, 132, '#ffd36b', { align: 'center' });
+    drawText('SIMON LE BOUGON... ENFIN ZEN.', W / 2, 144, '#888', { align: 'center' });
     if (G.t > 1.5 && Math.floor(G.clock * 2) % 2 === 0) drawText('ENTRÉE : REJOUER', W / 2, 160, '#ffffff', { align: 'center', shadow: '#000' });
   }
 
@@ -2268,12 +3015,24 @@
       case 'perdu': drawGameOver(); return;
       case 'fin': drawEnd(); return;
       case 'bilan': drawBilan(); return;
+      case 'epilogue3':
+        drawRetraite();
+        drawLetterbox('ENTRÉE : PASSER');
+        if (G.t < 2) {
+          ctx.globalAlpha = clamp(2 - G.t, 0, 1); rect(ctx, 0, 0, W, H, '#000'); ctx.globalAlpha = 1;
+          drawText('DES SEMAINES PLUS TARD...', W / 2, 80, '#ffffff', { align: 'center', scale: 2 });
+        }
+        if (G.t > 26.4) { ctx.globalAlpha = clamp(G.t - 26.4, 0, 1); rect(ctx, 0, 0, W, H, '#000'); ctx.globalAlpha = 1; }
+        return;
       default: break;
     }
     drawWorld();
-    if (G.state === 'intro' || G.state === 'intro2') {
+    if (G.state === 'intro' || G.state === 'intro2' || G.state === 'intro3' || G.state === 'garde') {
       drawLetterbox('ENTRÉE : PASSER');
       if (G.state === 'intro2' && G.t < 2.2) drawText('NIVEAU 2 : LE SIÈGE SOCIAL', W / 2, 1, '#ffd36b', { align: 'center' });
+      if (G.state === 'intro3' && G.t < 3) drawText('NIVEAU 3 : PREMIER JOUR AU BUREAU', W / 2, 1, '#ffd36b', { align: 'center' });
+      if (G.showBadge) drawBadge();
+      if (G.showMemo) drawMemo();
     } else if (G.state === 'epilogue' || G.state === 'epilogue2') {
       drawLetterbox('ENTRÉE : PASSER');
       if (G.t < 2) {
@@ -2321,7 +3080,7 @@
   window.requestAnimationFrame(frame);
 
   // Point d'accès pour les tests automatisés (sans effet sur le jeu).
-  window.__simon = { G, keys, pressed, setKey, update, render, tileAt, TS, ROWS, GROUND_Y, Audio, newGame, setState, setupLevel, startLevel2, LEVELS,
+  window.__simon = { G, keys, pressed, setKey, update, render, tileAt, TS, ROWS, GROUND_Y, Audio, newGame, setState, setupLevel, startLevel2, startLevel3, LEVELS,
     get MAP() { return MAP; }, get COLS() { return COLS; }, get ARENA_C0() { return ARENA_C0; }, get LV() { return LV; },
-    SPR: { SIMON, AGENTS, TEL, BOSS, IMG, CRISPO, ROBOT, DRONE } };
+    SPR: { SIMON, AGENTS, TEL, BOSS, IMG, CRISPO, ROBOT, DRONE, MILHOUSE, COURRIEL } };
 })();
