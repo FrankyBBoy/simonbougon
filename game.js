@@ -1940,6 +1940,7 @@
     G.showCheque = false; G.cheque = null;
     Object.assign(p, makePlayer(52));
     G.camX = 0; G.arenaLocked = false; G.enemies = []; G.hostile = []; G.shots = []; G.parts = []; G.popups = [];
+    debloquer(2); // le niveau 2 est débloqué dès que le niveau 1 est gagné
     setState('epilogue');
     Audio.stop();
   }
@@ -2047,12 +2048,13 @@
     Object.assign(p, makePlayer(52));
     G.camX = 0; G.arenaLocked = false; G.enemies = []; G.hostile = []; G.shots = []; G.parts = []; G.popups = [];
     G.boss = null; G.cp = null; G.npc = null; G.newSign = true;
+    debloquer(3); // le niveau 3 est débloqué dès que le niveau 2 est gagné
     setState('epilogue2');
     Audio.stop();
   }
   function updateEpilogue2(dt) {
     const p = G.player;
-    if (pressed.start || pressed.pause) { setState('fin'); Audio.play('titre'); return; }
+    if (pressed.start || pressed.pause) { startBilan2(); return; }
     p.vx = 0; p.y = GROUND_Y - p.h; p.face = 1;
     updateNpc(dt);
     if (G.npc && G.npc.laugh > 0 && Math.floor(G.t * 4) !== Math.floor((G.t - dt) * 4)) laughPopups(G.npc);
